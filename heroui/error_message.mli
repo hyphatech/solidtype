@@ -3,7 +3,7 @@
     nothing outside one; a field's error is a {!Field_error}.
 
     Its page, with its examples:
-    [$(opam var solidtype:doc)/pages/heroui/error-message.md].
+    [$(opam var solidtype-heroui:doc)/pages/heroui/error-message.md].
 
     {[
       <Error_message>

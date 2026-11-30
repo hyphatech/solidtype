@@ -37,14 +37,14 @@ Setting up dune and Vite to build it:
 
 ## With an agent
 
-Each release installs its documentation for an agent with it, at
-`$(opam var solidtype:doc)`: `llms.txt`, and every page in Markdown. An
+Every package of solidtype installs its documentation for an agent with it,
+at `$(opam var <package>:doc)`: `llms.txt`, and every page in Markdown. An
 agent reads it when your project's `AGENTS.md` tells it to:
 
 ```md
-Before writing code with solidtype, read `$(opam var solidtype:doc)/llms.txt` and
-the pages it lists for the parts you need, and use those parts rather than
-writing your own.
+Before working with solidtype, read `llms.txt` in `$(opam var <package>:doc)`,
+for any solidtype package the project installs, then the pages it lists for
+the parts you need, and use those parts rather than writing your own.
 ```
 
 ## Licence

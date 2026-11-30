@@ -4,7 +4,7 @@
     the field's.
 
     Its page, with its examples:
-    [$(opam var solidtype:doc)/pages/heroui/number-stepper.md].
+    [$(opam var solidtype-heroui:doc)/pages/heroui/number-stepper.md].
 
     {[
       <Number_stepper aria_label="Quantity" default_value=1. min_value=0.>

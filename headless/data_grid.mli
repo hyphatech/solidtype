@@ -3,6 +3,9 @@
     grid of a design system draws them on its {!Table}'s parts; these are plain
     functions, so its rows are sorted and reordered here, once.
 
+    Its documents, a page for each part:
+    [$(opam var solidtype-headless:doc)/llms.txt].
+
     {[
     let columns =
       [|

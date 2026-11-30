@@ -1,5 +1,8 @@
 (** Solid's [HydrationScript]: the script that holds events until the page has
-    hydrated, for a page rendered on the server. *)
+    hydrated, for a page rendered on the server.
+
+    Its documents, a page for each part: [$(opam var solidtype:doc)/llms.txt].
+*)
 
 module Props : sig
   val check :

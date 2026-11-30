@@ -7,7 +7,7 @@
     [is_disabled] is its own.
 
     Its page, with its examples:
-    [$(opam var solidtype:doc)/pages/heroui/fieldset.md].
+    [$(opam var solidtype-heroui:doc)/pages/heroui/fieldset.md].
 
     {[
       <Fieldset>

@@ -5,7 +5,7 @@
     [range-calendar__cell-button], chosen at the range's ends.
 
     Its page, with its examples:
-    [$(opam var solidtype:doc)/pages/heroui/range-calendar.md].
+    [$(opam var solidtype-heroui:doc)/pages/heroui/range-calendar.md].
 
     {[
       <Range_calendar aria_label="Trip dates">

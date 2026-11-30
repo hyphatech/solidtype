@@ -5,7 +5,7 @@
     and Page Down, Home and End.
 
     Its page, with its examples:
-    [$(opam var solidtype:doc)/pages/heroui/color-area.md].
+    [$(opam var solidtype-heroui:doc)/pages/heroui/color-area.md].
 
     {[
       <Color_area default_value=(Colors.parse_color "rgb(116, 52, 255)")>

@@ -2,7 +2,7 @@
     Kobalte's [Tabs], with HeroUI's classes from {!Styles.Tabs}.
 
     Its page, with its examples:
-    [$(opam var solidtype:doc)/pages/heroui/tabs.md].
+    [$(opam var solidtype-heroui:doc)/pages/heroui/tabs.md].
 
     {[
       <Tabs>

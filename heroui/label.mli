@@ -6,7 +6,7 @@
     field's, which names its input, inside a {!Text_field}.
 
     Its page, with its examples:
-    [$(opam var solidtype:doc)/pages/heroui/label.md].
+    [$(opam var solidtype-heroui:doc)/pages/heroui/label.md].
 
     {[
       <Label>"Wi-Fi"</Label>

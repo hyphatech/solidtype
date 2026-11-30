@@ -6,6 +6,9 @@
     each of the others follows. A part's own [value] wins over it, and a part's
     own [on_change] is called after the picker is told.
 
+    Its documents, a page for each part:
+    [$(opam var solidtype-headless:doc)/llms.txt].
+
     {[
       <Color_picker default_value=(Colors.parse_color "#0485F7")>
         <Color_swatch />

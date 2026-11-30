@@ -1,5 +1,8 @@
 (** HeroUI's icon for each status -- info for the default and accent, success,
-    warning, danger -- as an alert, a toast and an alert dialog draw it. *)
+    warning, danger -- as an alert, a toast and an alert dialog draw it.
+
+    Its documents, a page for each part:
+    [$(opam var solidtype-heroui:doc)/llms.txt]. *)
 
 module Jsx := Solidtype.Jsx
 

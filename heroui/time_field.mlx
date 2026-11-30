@@ -265,7 +265,7 @@ module Segment = struct
     let parts () = S.to_array (S.get resolved) in
     let rest () =
       let all = parts () in
-      Array.sub all 1 (max 0 (Array.length all - 1))
+      Array.sub all 1 (Int.max 0 (Array.length all - 1))
     in
     match S.untrack parts with
     | [||] -> Jsx.nothing

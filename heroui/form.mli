@@ -6,7 +6,7 @@
     a change, or until the errors are given again.
 
     Its page, with its examples:
-    [$(opam var solidtype:doc)/pages/heroui/form.md].
+    [$(opam var solidtype-heroui:doc)/pages/heroui/form.md].
 
     {[
       <Form on_submit=save

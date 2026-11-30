@@ -49,9 +49,11 @@ external query_all : Dom.element -> string -> Dom.element Js.Array.array_like
 [@@mel.send]
 
 let nth host selector i =
-  match Js.Array.from (query_all host selector) |> Array.to_list with
-  | items when List.length items > i -> List.nth items i
-  | _ -> Js.Exn.raiseError ("no " ^ selector)
+  match
+    List.nth_opt (Js.Array.from (query_all host selector) |> Array.to_list) i
+  with
+  | Some item -> item
+  | None -> Js.Exn.raiseError ("no " ^ selector)
 
 (* A row's role cell pressed, the second row given focus and Enter, Space, the
    third row's role cell pressed twice, and Enter. *)

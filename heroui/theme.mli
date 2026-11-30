@@ -1,6 +1,9 @@
 (** HeroUI's [useTheme]: which theme a page shows, kept across visits, and
     written on its [<html>] as the class and [data-theme] HeroUI's themes read.
 
+    Its documents, a page for each part:
+    [$(opam var solidtype-heroui:doc)/llms.txt].
+
     {[
       let t = Theme.use () in
       <button on_click=(fun _ -> t.set_theme "dark")>

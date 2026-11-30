@@ -29,8 +29,8 @@ make setup          # once: the switch solidtype, all dependencies, and Bun's
 make test           # the ppx's lowering, the plugin's rewrite, the
                     # libraries' tests and the example's
 make lint           # formatting, the plugin's and the generators' types,
-                    # litany, the release build, the generators' rules and
-                    # the generated bindings
+                    # Hypha's rules by litany, the release build, the
+                    # generators' rules and the generated bindings
 make fmt            # format in place
 make generate       # write the generated bindings
 make example        # the board, built by Vite into _build/example-dist, and
@@ -530,6 +530,23 @@ met each. Why: a hand-typed copy drifts from the version it binds.
   opening comment. Why: a user's agent reads what the release installs,
   offline. Test: the docs workflow fails if `agents/` differs from what
   the pages give.
+- **The `litany` file holds all of Hypha's, and adds only what is
+  solidtype's**, each a `per-path` of files named one by one:
+  `heroui/toggle_button_group.mlx` compares accessors by identity, where a
+  button leaving the group removes its own; `example/server/serve.ml` and
+  `example/server/test_tasks.ml`, the board's server and its test, read
+  the environment, print and run the event loop, as a program under
+  `bin/` and a test under `test/` do; four forms of `docs/islands/`
+  log what was submitted, as HeroUI's own examples do, and take no
+  attribute, since a page shows each as it is written; and
+  `example/src/api.ml`, the board's client, is printed as the build runs
+  by Spindle and wiretype, whose printer holds it. A `<Switch>` over a
+  `match` needs none: the arm the ppx writes for the other cases is
+  ghost, and every case is named in the match beside it. Why: one set of
+  rules holds every repository, and an exception is read with its
+  reason. Symptom: a rule dropped from `select` or `extend`, or a
+  `per-path` or a `[@litany.allow]` with no reason. Test: `make lint`'s
+  litany.
 
 ## Changes and releases
 

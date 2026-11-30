@@ -2,6 +2,9 @@
     {!Solidtype_kobalte.ColorSlider} is, its parts taking Kobalte's props and
     every attribute their element does. Four of Kobalte's bugs are fixed:
 
+    Its documents, a page for each part:
+    [$(opam var solidtype-headless:doc)/llms.txt].
+
     - Page Up and Page Down step the channel by its page, as the colour gives it
       -- 15 degrees of a hue, 10 of a saturation, 17 of a red -- where Kobalte's
       step by a tenth of the channel's range;

@@ -5,7 +5,7 @@
     {!Track} as the value is far along the range.
 
     Its page, with its examples:
-    [$(opam var solidtype:doc)/pages/heroui/meter.md].
+    [$(opam var solidtype-heroui:doc)/pages/heroui/meter.md].
 
     {[
       <Meter value=60.>

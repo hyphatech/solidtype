@@ -3,7 +3,10 @@
    generate/gravity_icons.ts; never edited by hand. *)
 
 (** Gravity UI's [ScalesUnbalanced], 16 by 16 in [currentColor]: an svg
-    that takes every attribute an svg does, a caller's after its own. *)
+    that takes every attribute an svg does, a caller's after its own.
+
+    Its documents, a page for each part:
+    [$(opam var solidtype-gravity-icons:doc)/llms.txt]. *)
 
 module Props : sig
   type t

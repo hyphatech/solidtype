@@ -4,7 +4,7 @@
     list is made of Kobalte's list hooks, as Kobalte makes its own.
 
     Its page, with its examples:
-    [$(opam var solidtype:doc)/pages/heroui/color-swatch-picker.md].
+    [$(opam var solidtype-heroui:doc)/pages/heroui/color-swatch-picker.md].
 
     {[
       <Color_swatch_picker default_value=(Colors.parse_color "#8B5CF6")>

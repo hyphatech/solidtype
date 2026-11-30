@@ -6,6 +6,7 @@
 // says what is @internationalized/date's. `make generate` writes them; `make
 // lint`'s `--check` fails when a file differs from what its types give.
 
+import { documents } from "./output.ts";
 import ts from "typescript";
 import { reading } from "./generator.ts";
 
@@ -79,6 +80,7 @@ write({
    parsers, and the values they make and take, in Types. Generated from the
    declarations of @internationalized/date ${version} by
    ${by}; never edited by hand. *)`,
+  documents: documents("solidtype-internationalized-date"),
   typesHeader: `(* The values @internationalized/date makes and takes, each a module: a
    CalendarDate, a CalendarDateTime, a Time and a ZonedDateTime are each a
    kind of Value, so a function that takes several takes any of them as it

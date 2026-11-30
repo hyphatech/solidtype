@@ -4,6 +4,9 @@
    give a class by. Generated from the declarations of @heroui/styles
    3.2.6 by generate/heroui.ts; never edited by hand. *)
 
+(** Its documents, a page for each part:
+    [$(opam var solidtype-heroui:doc)/llms.txt]. *)
+
 (** HeroUI's [accordionVariants]. *)
 module Accordion : sig
   type options

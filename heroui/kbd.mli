@@ -3,7 +3,7 @@
     rest by its text.
 
     Its page, with its examples:
-    [$(opam var solidtype:doc)/pages/heroui/kbd.md].
+    [$(opam var solidtype-heroui:doc)/pages/heroui/kbd.md].
 
     {[
       <Kbd>

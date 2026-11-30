@@ -734,7 +734,7 @@ let make () =
       let timer =
         Js.Global.setTimeout
           ~f:(fun () ->
-            S.set set_loaded (min (Array.length pokemon) (now + page));
+            S.set set_loaded (Int.min (Array.length pokemon) (now + page));
             S.set set_loading false)
           load_ms
       in

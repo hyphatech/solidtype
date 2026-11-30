@@ -1,4 +1,6 @@
 (** Solid's [SuspenseList]: the order in which the [Suspense]s inside it reveal.
+
+    Its documents, a page for each part: [$(opam var solidtype:doc)/llms.txt].
 *)
 
 module Props : sig

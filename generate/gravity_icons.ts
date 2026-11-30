@@ -160,7 +160,10 @@ ${body.join("\n")}
     `${out}${name}.mli`,
     `${header}
 (** Gravity UI's [${icon.componentName}], ${size(svg)} in [currentColor]: an svg
-    that takes every attribute an svg does, a caller's after its own. *)
+    that takes every attribute an svg does, a caller's after its own.
+
+    Its documents, a page for each part:
+    [$(opam var solidtype-gravity-icons:doc)/llms.txt]. *)
 
 module Props : sig
   type t

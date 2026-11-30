@@ -158,20 +158,63 @@ let () =
 
 module Virtualizer = Solidtype_headless.Virtualizer
 
-(* A virtualized part's left, from the style of what places it. *)
-let left_of e =
+(* One property of a style attribute, by its exact name: [margin-left] is
+   not [left]. *)
+let property name style =
+  Js.String.split ~sep:";" style
+  |> Array.to_list
+  |> List.find_map (fun declaration ->
+      match Js.String.split ~sep:":" declaration with
+      | [| key; value |] when String.equal (String.trim key) name ->
+          Some (String.trim value)
+      | _ -> None)
+  |> Option.value ~default:"none"
+
+external previous : Dom.element -> Dom.element Js.null
+  = "previousElementSibling"
+[@@mel.get]
+
+let style_of e = Option.value (H.attribute e "style") ~default:""
+
+(* How a virtualized part is placed, from the style of what places it: how it
+   is positioned, its left or right, and how far along its row it stands. A
+   pinned part is held by the page, sticky at its inset after a spacer as
+   wide as its column's left; any other is placed at its column's left. *)
+let place_of e =
   match Js.Null.toOption (H.parent e) with
-  | Some placed ->
-      let style = Option.value (H.attribute placed "style") ~default:"" in
-      let after = Js.String.split ~sep:"left: " style in
-      if Array.length after < 2 then "none"
-      else (Js.String.split ~sep:";" after.(1)).(0)
-  | None -> "unplaced"
+  | Some placed -> (
+      let style = style_of placed in
+      ( property "position" style,
+        property "left" style,
+        property "right" style,
+        match Js.Null.toOption (previous placed) with
+        | Some spacer -> property "width" (style_of spacer)
+        | None -> "none" ))
+  | None -> ("unplaced", "none", "none", "none")
+
+(* Each wrapper a virtualized table's header and body are drawn in, by how it
+   handles what overflows it: clipped, so it scrolls nothing and its pinned
+   parts stick to what does. *)
+let overflows () =
+  Array.map
+    (fun g ->
+      match Js.Null.toOption (H.parent g) with
+      | Some placed ->
+          property "overflow"
+            (Option.value (H.attribute placed "style") ~default:"")
+      | None -> "unplaced")
+    (H.all_by_role "rowgroup")
+
+let scroll_across x =
+  set_scroll_left (table ()) x;
+  ignore (dispatch (table ()) (scroll_event "scroll") : bool);
+  H.frame ()
 
 let () =
   Jest.describe "Table, virtualized, its columns pinned" (fun () ->
       Jest.afterEach H.cleanup;
-      Jest.testPromise "keeps its pinned columns in view as it scrolls across"
+      Jest.testPromise
+        "has the page hold its pinned columns in view, as it scrolls across"
         (fun () ->
           H.render (fun () ->
               <Virtualizer
@@ -211,8 +254,8 @@ let () =
                   </Table.Body>
                 </Table.Root>
               </Virtualizer>);
-          let lefts () =
-            Array.map left_of
+          let places () =
+            Array.map place_of
               [|
                 H.by_text "Name";
                 H.by_text "Kate";
@@ -221,20 +264,27 @@ let () =
                 H.by_text "...";
               |]
           in
-          let at_start = lefts () in
-          set_scroll_left (table ()) 100.;
-          ignore (dispatch (table ()) (scroll_event "scroll") : bool);
-          let* () = H.frame () in
+          let at_start = places () in
+          let* () = scroll_across 100. in
+          let pinned_start = ("sticky", "0px", "none", "0px") in
+          let pinned_end = ("sticky", "none", "0px", "420px") in
           Js.Promise.resolve
             E.(
-              expect (at_start, lefts (), detached ())
+              expect (at_start, places (), overflows (), detached ())
               |> toEqual
-                   ( [| "0px"; "0px"; "120px"; "120px"; "120px" |],
-                     [| "100px"; "100px"; "120px"; "220px"; "220px" |],
+                   ( [|
+                       pinned_start;
+                       pinned_start;
+                       ("absolute", "120px", "none", "none");
+                       pinned_end;
+                       pinned_end;
+                     |],
+                     at_start,
+                     [| "clip"; "clip" |],
                      (Some "", Some "") )));
       Jest.testPromise
-        "is what scrolls across, and keeps its pinned columns in view, when \
-         resizable" (fun () ->
+        "is what scrolls across, and has the page hold its pinned columns, \
+         when resizable" (fun () ->
           H.render (fun () ->
               <Virtualizer
                 layout=(Virtualizer.table_layout ~heading_size:40. ~row_size:40.
@@ -270,13 +320,16 @@ let () =
                   </Table.Root>
                 </Table.Resizable_container>
               </Virtualizer>);
-          let lefts () =
-            Array.map left_of [| H.by_text "Name"; H.by_text "Kate" |]
+          let places () =
+            Array.map place_of [| H.by_text "Name"; H.by_text "Kate" |]
           in
-          set_scroll_left (table ()) 100.;
-          ignore (dispatch (table ()) (scroll_event "scroll") : bool);
-          let* () = H.frame () in
+          let* () = scroll_across 100. in
           Js.Promise.resolve
             E.(
-              expect (H.attribute (table ()) "style", lefts ())
-              |> toEqual (None, [| "100px"; "100px" |]))))
+              expect (H.attribute (table ()) "style", places ())
+              |> toEqual
+                   ( None,
+                     [|
+                       ("sticky", "0px", "none", "0px");
+                       ("sticky", "0px", "none", "0px");
+                     |] ))))

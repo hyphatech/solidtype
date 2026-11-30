@@ -388,8 +388,6 @@ type virtualized = {
   focused_row : int option S.accessor;
       (** The focused row, drawn wherever it is. *)
   scrolling : bool S.accessor;
-  scroll_left : float S.accessor;
-  view_width : float S.accessor;
 }
 
 let px n = Js.Float.toString n ^ "px"
@@ -439,6 +437,37 @@ let placed ?(sticky = false) ~overflow ~z ~top ~left ~width ~height () =
   ^ "; contain: size layout style; top: " ^ px top ^ "; left: " ^ px left
   ^ "; width: " ^ px width ^ "; height: " ^ px height ^ ";"
 
+(* A virtualized pinned part, which the page holds in view as the table
+   scrolls across, sticky at its inset as a pinned part of a table laid out
+   by the page is: placed by script, it trailed each step of a scroll by a
+   frame, which a browser that scrolls off its main thread, WebKit's, draws.
+   It stands in a lane as wide as its row and no higher, so its row's other
+   pinned parts share its top, after a spacer as wide as its column's left:
+   a sticky part is kept within its containing block by its margin box, so
+   a margin there would keep one pinned to the end from moving back into
+   view. *)
+let held ~z ~(pin : pin S.accessor) ~(box : unit -> float * float) ~height part
+    =
+  <div
+    role=`presentation
+    style="display: flex; align-items: flex-start; height: 0px; overflow: \
+           visible;">
+    <div role=`presentation style=("flex: none; width: " ^ px (fst (box ()))) />
+    <div
+      role=`presentation
+      style=(let { side; inset; _ } = S.get pin in
+             "position: sticky; flex: none; overflow: visible; opacity: 1; \
+              z-index: "
+             ^ string_of_int (z ())
+             ^ "; contain: size layout style; "
+             ^ (match side with `start -> "left: " | `end_ -> "right: ")
+             ^ px inset ^ "; width: "
+             ^ px (snd (box ()))
+             ^ "; height: " ^ px height ^ ";")>
+      part
+    </div>
+  </div>
+
 external as_element : _ Dom.element_like -> Dom.element = "%identity"
 (* An element of any kind, as the element it is: a part's is a [<div>] while
    it is virtualized, its table element otherwise. *)
@@ -487,21 +516,18 @@ type table = {
   add_column : column_spec -> unit;
   remove_column : string -> unit;
   pin_of : int -> pin option;  (** The pin of the column at an index. *)
+  any_pinned : bool S.accessor;  (** Whether any column is pinned. *)
   reordering : reordering;
   sticky_header : bool S.accessor;
   sizing : sizing option;
   virtualized : virtualized option;
 }
 
-(* A virtualized part's left, kept in view where its column is pinned: never
-   left of the view's start past its inset, nor right of its end. *)
-let pinned_left (v : virtualized) pin ~left ~width =
-  let start = S.get v.scroll_left -. v.options.padding in
-  match pin with
-  | Some { side = `start; inset; _ } -> Float.max left (start +. inset)
-  | Some { side = `end_; inset; _ } ->
-      Float.min left (start +. S.get v.view_width -. inset -. width)
-  | None -> left
+(* What a virtualized table's header and body do with what overflows them:
+   hide it, as React Aria's do, unless a column is pinned, when they clip it
+   instead, since a part that hides its overflow is a scroller of its own,
+   which a pinned part inside would stick to rather than the table. *)
+let overflow_of t = if S.get t.any_pinned then "clip" else "hidden"
 
 module Table_context = Solidtype.Context.Make_optional (struct
   type t = table
@@ -612,7 +638,7 @@ let from_cell table cell k =
         | Some r when r + step >= 0 && r + step < Array.length rows ->
             let next = cells rows.(r + step) in
             if Array.length next = 0 then None
-            else Some next.(min i (Array.length next - 1))
+            else Some next.(Int.min i (Array.length next - 1))
         | Some _ | None -> None
       in
       match k with
@@ -1297,7 +1323,6 @@ module Root = struct
         (fun (l : Virtualizer.table_layout) ->
           let size, set_size = S.create_signal (0., 400.) in
           let scroll, set_scroll = S.create_signal 0. in
-          let across, set_across = S.create_signal 0. in
           let up, set_up = S.create_signal false in
           let scrolling, set_scrolling = S.create_signal false in
           let settle = ref None in
@@ -1324,10 +1349,7 @@ module Root = struct
                   measure ();
                   let o = resize_observer measure in
                   watch_size o g;
-                  let on_scroll (_ : Dom.event) =
-                    S.set set_across (scroll_left g);
-                    scrolled (scroll_top g)
-                  in
+                  let on_scroll (_ : Dom.event) = scrolled (scroll_top g) in
                   listen g "scroll" on_scroll;
                   S.on_cleanup (fun () ->
                       stop_watching o;
@@ -1398,8 +1420,8 @@ module Root = struct
                     Float.ceil (high *. 4. /. 3. /. l.row_size) *. l.row_size
                   in
                   let row at =
-                    max 0
-                      (min (n - 1)
+                    Int.max 0
+                      (Int.min (n - 1)
                          (int_of_float (Float.floor ((at -. body_top) /. step))))
                   in
                   (row y, row (y +. h)))
@@ -1454,8 +1476,6 @@ module Root = struct
             window;
             focused_row;
             scrolling;
-            scroll_left = across;
-            view_width = S.accessor (fun () -> fst (S.get size));
           })
         layout
     in
@@ -1658,7 +1678,7 @@ module Root = struct
       let move_to slot =
         match S.get drag with
         | Some d ->
-            let slot = max 0 (min (Array.length d.others) slot) in
+            let slot = Int.max 0 (Int.min (Array.length d.others) slot) in
             if slot <> d.slot then begin
               let d = { d with slot } in
               S.set set_drag (Some d);
@@ -1990,6 +2010,7 @@ module Root = struct
                  (fun c -> not (String.equal c.column_key k))
                  (S.get specs)));
         pin_of;
+        any_pinned = S.accessor (fun () -> has_pins `start || has_pins `end_);
         reordering;
         sticky_header;
         sizing;
@@ -2269,8 +2290,8 @@ module Header = struct
         let l = v.options in
         <div
           role=`presentation
-          style=(placed ~sticky:true ~overflow:"hidden" ~z:1 ~top:l.padding
-                   ~left:l.padding ~width:(S.get v.content_width)
+          style=(placed ~sticky:true ~overflow:(overflow_of t) ~z:1
+                   ~top:l.padding ~left:l.padding ~width:(S.get v.content_width)
                    ~height:l.heading_size ())>
           <div
             role=`rowgroup
@@ -2478,24 +2499,23 @@ module Column = struct
     match t.virtualized with
     | None -> drawn
     | Some v ->
-        (* Each column before the next in the stack, as React Aria's are. *)
-        <div
-          role=`presentation
-          style=(let i = S.get index in
-                 let left, width = v.column_box i in
-                 let pin = t.pin_of i in
-                 (* A pinned column over every other, as its cells are over
-                    theirs. *)
-                 let z =
-                   match pin with
-                   | Some _ -> S.get v.column_count + 2
-                   | None -> S.get v.column_count - i + 1
-                 in
-                 placed ~overflow:"visible" ~z ~top:0.
-                   ~left:(pinned_left v pin ~left ~width)
-                   ~width ~height:v.options.heading_size ())>
-          drawn
-        </div>
+        (* Each column before the next in the stack, as React Aria's are, and
+           a pinned column over every other, as its cells are over theirs. *)
+        let box () = v.column_box (S.get index) in
+        let height = v.options.heading_size in
+        <Show.Some
+          some=(t.pin_of (S.get index))
+          fallback=(<div
+                      role=`presentation
+                      style=(let left, width = box () in
+                             placed ~overflow:"visible"
+                               ~z:(S.get v.column_count - S.get index + 1)
+                               ~top:0. ~left ~width ~height ())>
+                      drawn
+                    </div>)>
+          (fun pin ->
+            held ~z:(fun () -> S.get v.column_count + 2) ~pin ~box ~height drawn)
+        </Show.Some>
 
   let make (props : Props.t) =
     let t = in_table "Table.Column" in
@@ -2596,7 +2616,7 @@ module Body = struct
         let index_of n = Js.Array.indexOf ~value:n (S.get rows) in
         <div
           role=`presentation
-          style=(placed ~overflow:"hidden" ~z:0
+          style=(placed ~overflow:(overflow_of t) ~z:0
                    ~top:(l.padding +. l.heading_size +. l.gap)
                    ~left:l.padding ~width:(S.get v.content_width)
                    ~height:(S.get v.body_height) ())>
@@ -3091,17 +3111,19 @@ module Cell = struct
     match t.virtualized with
     | None -> drawn
     | Some v ->
-        <div
-          role=`presentation
-          style=(let left, width = v.column_box (S.get index) in
-                 let pin = t.pin_of (S.get index) in
-                 placed ~overflow:"visible"
-                   ~z:(match pin with Some _ -> 2 | None -> 1)
-                   ~top:0.
-                   ~left:(pinned_left v pin ~left ~width)
-                   ~width ~height:v.options.row_size ())>
-          drawn
-        </div>
+        let box () = v.column_box (S.get index) in
+        let height = v.options.row_size in
+        <Show.Some
+          some=(t.pin_of (S.get index))
+          fallback=(<div
+                      role=`presentation
+                      style=(let left, width = box () in
+                             placed ~overflow:"visible" ~z:1 ~top:0. ~left
+                               ~width ~height ())>
+                      drawn
+                    </div>)>
+          (fun pin -> held ~z:(fun () -> 2) ~pin ~box ~height drawn)
+        </Show.Some>
 
   let make (props : Props.t) =
     let t = in_table "Table.Cell" in

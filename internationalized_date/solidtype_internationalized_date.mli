@@ -3,6 +3,9 @@
    declarations of @internationalized/date 3.12.4 by
    generate/internationalized_date.ts; never edited by hand. *)
 
+(** Its documents, a page for each part:
+    [$(opam var solidtype-internationalized-date:doc)/llms.txt]. *)
+
 module Types = Types
 
 external create_calendar : string -> Types.Calendar.t = "createCalendar"

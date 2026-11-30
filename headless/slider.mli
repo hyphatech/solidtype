@@ -2,7 +2,10 @@
     {!Solidtype_kobalte.Slider} is, its parts taking Kobalte's props and every
     attribute their element does. A {!Track} given a [ref] still knows it is the
     slider's track, where Kobalte's spreads that [ref] over its own, so a press
-    on it or a drag of a thumb throws. *)
+    on it or a drag of a thumb throws.
+
+    Its documents, a page for each part:
+    [$(opam var solidtype-headless:doc)/llms.txt]. *)
 
 module Jsx := Solidtype.Jsx
 

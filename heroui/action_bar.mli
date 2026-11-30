@@ -6,7 +6,7 @@
     classes.
 
     Its page, with its examples:
-    [$(opam var solidtype:doc)/pages/heroui/action-bar.md].
+    [$(opam var solidtype-heroui:doc)/pages/heroui/action-bar.md].
 
     {[
       <Action_bar is_open=(Array.length (S.get chosen) > 0)>

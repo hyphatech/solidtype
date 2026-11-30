@@ -2,7 +2,7 @@
     as rhp exports them beside its other helpers.
 
     Its page, with its examples:
-    [$(opam var solidtype:doc)/pages/rhp/helpers.md].
+    [$(opam var solidtype-rhp:doc)/pages/rhp/helpers.md].
 
     Ported by hand: [series] and [cycle] give a function of rhp's row, which no
     rule maps, and [stackUp], [shares] and [running] are each two overloads

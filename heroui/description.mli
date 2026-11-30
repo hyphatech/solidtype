@@ -5,7 +5,7 @@
     the field's input is described by.
 
     Its page, with its examples:
-    [$(opam var solidtype:doc)/pages/heroui/description.md].
+    [$(opam var solidtype-heroui:doc)/pages/heroui/description.md].
 
     {[
       <Description>"Includes 100 messages per month"</Description>

@@ -2,6 +2,9 @@
     one call of [Solidtype.Jsx], the marker the Vite plugin rewrites into
     Solid's JSX, and writes a component from [let%component].
 
+    Its documents, a page for each part:
+    [$(opam var ppx_solidtype:doc)/llms.txt].
+
     An element [<div class_="x" />] becomes [Jsx.el "div"], and a component
     [<Counter initial=1 />] becomes [Jsx.c Counter.component]. A value is read
     as Solid's compiler reads JSX: a literal, a JSX element, a handler ([on_]

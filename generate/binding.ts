@@ -28,6 +28,6 @@ export function bind(root: string, checker: ts.TypeChecker, library: Library) {
     reach: b.reach,
     refusals: () => b.refusals(),
     names: b.names,
-    typesFiles: (header: string) => typesFiles(b, m, e, header),
+    typesFiles: (header: string, documents?: string) => typesFiles(b, m, e, header, documents),
   };
 }

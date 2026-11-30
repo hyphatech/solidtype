@@ -7,6 +7,7 @@
 // Kobalte's. `make generate` writes them; `make lint`'s `--check` fails when
 // a file differs from what Kobalte's types give.
 
+import { documents } from "./output.ts";
 import ts from "typescript";
 import { readdirSync, existsSync } from "node:fs";
 import { reading } from "./generator.ts";
@@ -180,6 +181,7 @@ write({
    A part's props check takes its own props, then its children, then the
    attributes of the element it renders, which it passes on. Each check is
    external, since the compiler checks it and Melange writes none of it. *)`,
+  documents: documents("solidtype-kobalte", "kobalte"),
   typesHeader: `(* The types Kobalte's components and functions name, each a module.
    Generated from the declarations of @kobalte/core ${kobalte} by
    ${by}; never edited by hand. *)`,

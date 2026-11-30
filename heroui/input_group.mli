@@ -5,7 +5,7 @@
     field's label names, and it takes the field's variant where it sets none.
 
     Its page, with its examples:
-    [$(opam var solidtype:doc)/pages/heroui/input-group.md].
+    [$(opam var solidtype-heroui:doc)/pages/heroui/input-group.md].
 
     {[
       <Input_group>

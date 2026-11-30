@@ -5,6 +5,9 @@
     its label, input and segments, are used inside it as inside a field. It
     draws no style.
 
+    Its documents, a page for each part:
+    [$(opam var solidtype-headless:doc)/llms.txt].
+
     {[
       <Date_picker.Root name="start">
         <Date_field.Label>"Date"</Date_field.Label>

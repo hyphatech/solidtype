@@ -82,9 +82,11 @@ let shown host =
            state))
 
 let nth host selector i =
-  match Js.Array.from (query_all host selector) |> Array.to_list with
-  | items when List.length items > i -> List.nth items i
-  | _ -> Js.Exn.raiseError ("no " ^ selector)
+  match
+    List.nth_opt (Js.Array.from (query_all host selector) |> Array.to_list) i
+  with
+  | Some item -> item
+  | None -> Js.Exn.raiseError ("no " ^ selector)
 
 (* The table at rest, then its first row pressed, its second row's checkbox
    checked, and the header's checked and unchecked. *)

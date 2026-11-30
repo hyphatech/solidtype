@@ -5,7 +5,7 @@
     [components] layer, rules for its classes.
 
     Its page, with its examples:
-    [$(opam var solidtype:doc)/pages/heroui/list-view.md].
+    [$(opam var solidtype-heroui:doc)/pages/heroui/list-view.md].
 
     {[
       <List_view aria_label="Files" selection_mode=`multiple>

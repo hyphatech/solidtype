@@ -1,6 +1,9 @@
 (** A row as a slat reads it: its data, its number among the rows and its place
     on screen.
 
+    Its documents, a page for each part:
+    [$(opam var solidtype-rhp:doc)/llms.txt].
+
     Ported by hand: rhp's [Row<T>] is its row type and two numbers at once, an
     intersection with a type parameter, which no rule of the generator maps;
     here the data is the row's own OCaml type. *)

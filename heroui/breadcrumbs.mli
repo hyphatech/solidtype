@@ -3,7 +3,7 @@
     HeroUI's classes from {!Styles.Breadcrumbs}.
 
     Its page, with its examples:
-    [$(opam var solidtype:doc)/pages/heroui/breadcrumbs.md].
+    [$(opam var solidtype-heroui:doc)/pages/heroui/breadcrumbs.md].
 
     {[
       <Breadcrumbs>

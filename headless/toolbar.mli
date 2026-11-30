@@ -5,6 +5,9 @@
     toolbar it is a [group], whose keys are the outer one's, as a toggle group
     in a toolbar is.
 
+    Its documents, a page for each part:
+    [$(opam var solidtype-headless:doc)/llms.txt].
+
     {[
       <Toolbar aria_label="Text formatting">
         <button>"Bold"</button> <button>"Italic"</button>

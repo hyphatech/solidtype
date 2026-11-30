@@ -2,6 +2,9 @@
     that titles what follows it. Inside a {!Dropdown.Section} it is the
     section's label, which names it to a reader.
 
+    Its documents, a page for each part:
+    [$(opam var solidtype-heroui:doc)/llms.txt].
+
     {[
       <Dropdown.Section>
         <Header>"Actions"</Header>

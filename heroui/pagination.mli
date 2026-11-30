@@ -3,7 +3,7 @@
     {!Styles.Pagination}.
 
     Its page, with its examples:
-    [$(opam var solidtype:doc)/pages/heroui/pagination.md].
+    [$(opam var solidtype-heroui:doc)/pages/heroui/pagination.md].
 
     {[
       <Pagination>

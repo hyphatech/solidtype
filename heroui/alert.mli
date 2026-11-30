@@ -4,7 +4,7 @@
     inside it, as HeroUI's is.
 
     Its page, with its examples:
-    [$(opam var solidtype:doc)/pages/heroui/alert.md].
+    [$(opam var solidtype-heroui:doc)/pages/heroui/alert.md].
 
     {[
       <Alert status=`success>

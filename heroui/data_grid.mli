@@ -7,7 +7,7 @@
     over HeroUI's table: a rule for a part's class restyles it.
 
     Its page, with its examples:
-    [$(opam var solidtype:doc)/pages/heroui/data-grid.md].
+    [$(opam var solidtype-heroui:doc)/pages/heroui/data-grid.md].
 
     {[
       let columns =

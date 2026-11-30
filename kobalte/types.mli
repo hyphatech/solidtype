@@ -2,6 +2,9 @@
    Generated from the declarations of @kobalte/core 0.13.14 by
    generate/kobalte.ts; never edited by hand. *)
 
+(** Its page, with its examples:
+    [$(opam var solidtype-kobalte:doc)/pages/kobalte.md]. *)
+
 (* Members of different JavaScript kinds, each as it is. *)
 type ('a, 'b) either
 type t_unknown

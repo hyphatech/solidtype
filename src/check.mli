@@ -2,6 +2,8 @@
     each element of the component under [if false], so the compiler checks it
     and Melange writes none of it. Write JSX, never these.
 
+    Its documents, a page for each part: [$(opam var solidtype:doc)/llms.txt].
+
     A component's [Props.check] takes one labelled argument per prop, optional
     where the prop is, and ends in [unit]: a value prop as a {!value}, a
     function prop as the function, a JSX element as {!element}, and its children

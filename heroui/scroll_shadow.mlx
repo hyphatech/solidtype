@@ -160,7 +160,8 @@ let%component make ?(orientation : [ `vertical | `horizontal ] = `vertical)
   (* Checked first, then watched, as HeroUI's hook does, so what the first
      check writes is no change to the content. *)
   S.create_effect (fun () ->
-      ignore (S.get orientation, S.get offset);
+      ignore
+        ((S.get orientation, S.get offset) : [ `vertical | `horizontal ] * int);
       if measuring () then check () else S.set set_measured None);
   (* Measured again as it scrolls, as it is resized, and as its content
      changes, which resizes neither it nor scrolls it. *)

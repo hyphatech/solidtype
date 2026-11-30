@@ -3,7 +3,7 @@
     nothing to show, and says "No results found" unless it is given children.
 
     Its page, with its examples:
-    [$(opam var solidtype:doc)/pages/heroui/empty-state.md].
+    [$(opam var solidtype-heroui:doc)/pages/heroui/empty-state.md].
 
     {[
       <Empty_state>"No tasks yet"</Empty_state>

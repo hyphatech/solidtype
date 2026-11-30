@@ -7,7 +7,7 @@
     \@internationalized/date writes it, [14:30:00].
 
     Its page, with its examples:
-    [$(opam var solidtype:doc)/pages/heroui/time-field.md].
+    [$(opam var solidtype-heroui:doc)/pages/heroui/time-field.md].
 
     {[
       <Time_field name="start">

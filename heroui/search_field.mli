@@ -5,7 +5,7 @@
     are Kobalte's.
 
     Its page, with its examples:
-    [$(opam var solidtype:doc)/pages/heroui/search-field.md].
+    [$(opam var solidtype-heroui:doc)/pages/heroui/search-field.md].
 
     {[
       <Search_field on_submit=(fun query -> search query)>

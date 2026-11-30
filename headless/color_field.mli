@@ -4,6 +4,9 @@
     field's is, where Kobalte's is the text typed; and three of Kobalte's bugs
     are fixed:
 
+    Its documents, a page for each part:
+    [$(opam var solidtype-headless:doc)/llms.txt].
+
     - Enter commits what is typed, as leaving the field does, where Kobalte's
       commits only as focus leaves;
     - the arrow keys, and Page Up and Page Down, step the hex by one, and Home

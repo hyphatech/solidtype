@@ -8,7 +8,7 @@
     the {!Fieldset} it is in is.
 
     Its page, with its examples:
-    [$(opam var solidtype:doc)/pages/heroui/checkbox-group.md].
+    [$(opam var solidtype-heroui:doc)/pages/heroui/checkbox-group.md].
 
     {[
       <Checkbox_group name="interests" default_value=([ "coding" ])>

@@ -3,7 +3,7 @@
     before going on.
 
     Its page, with its examples:
-    [$(opam var solidtype:doc)/pages/heroui/alert-dialog.md].
+    [$(opam var solidtype-heroui:doc)/pages/heroui/alert-dialog.md].
 
     {[
       <Alert_dialog>

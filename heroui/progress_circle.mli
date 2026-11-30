@@ -6,7 +6,7 @@
     animate it. No label names it, so it is named by its [aria_label].
 
     Its page, with its examples:
-    [$(opam var solidtype:doc)/pages/heroui/progress-circle.md].
+    [$(opam var solidtype-heroui:doc)/pages/heroui/progress-circle.md].
 
     {[
       <Progress_circle value=60. aria_label="Loading">

@@ -6,7 +6,7 @@
     it is invalid. It submits its value with a form by Kobalte's hidden input.
 
     Its page, with its examples:
-    [$(opam var solidtype:doc)/pages/heroui/number-field.md].
+    [$(opam var solidtype-heroui:doc)/pages/heroui/number-field.md].
 
     {[
       <Number_field default_value=1024. min_value=0. name="width">

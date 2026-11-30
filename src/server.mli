@@ -1,6 +1,9 @@
 (** Solid's rendering on the server, [solid-js/web] as its server build exports
     it. A module of its own, since Solid's browser build lacks some of it and an
-    application's browser build would name what it lacks. *)
+    application's browser build would name what it lacks.
+
+    Its documents, a page for each part: [$(opam var solidtype:doc)/llms.txt].
+*)
 
 val render_to_string :
   ?nonce:string -> ?render_id:string -> (unit -> Jsx.element) -> string

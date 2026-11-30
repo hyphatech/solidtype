@@ -1,6 +1,8 @@
 (** A JavaScript component's props that are functions of several arguments,
     called as OCaml calls a function.
 
+    Its documents, a page for each part: [$(opam var solidtype:doc)/llms.txt].
+
     JavaScript calls such a prop with every argument at once, and an OCaml
     function's type does not say whether it takes them so: [fun a b -> ...] and
     [fun a -> ...; fun b -> ...] are one type, and Melange writes the second as

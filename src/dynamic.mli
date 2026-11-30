@@ -2,7 +2,10 @@
     as one value, [<Dynamic component=(pick ()) props />]. The props are
     required, typed by the component, so a prop the component needs is not left
     out unseen, as TSX's types refuse it too; a component that takes none is
-    given [Props.make ()]. *)
+    given [Props.make ()].
+
+    Its documents, a page for each part: [$(opam var solidtype:doc)/llms.txt].
+*)
 
 module Props : sig
   val check :

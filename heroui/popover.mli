@@ -2,7 +2,7 @@
     {!Styles.Popover} and its arrow.
 
     Its page, with its examples:
-    [$(opam var solidtype:doc)/pages/heroui/popover.md].
+    [$(opam var solidtype-heroui:doc)/pages/heroui/popover.md].
 
     {[
       <Popover>

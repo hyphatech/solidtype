@@ -21,6 +21,11 @@ external query_all : Dom.element -> string -> Dom.element Js.Array.array_like
 
 let all selector = Js.Array.from (query_all H.body selector)
 
+let first selector =
+  match Array.to_list (all selector) with
+  | e :: _ -> e
+  | [] -> Js.Exn.raiseError ("no " ^ selector)
+
 let day n =
   match
     Js.Array.find
@@ -223,9 +228,7 @@ let () =
             expect
               ( H.attribute (day 3) "aria-label",
                 H.attribute (day 4) "aria-label",
-                H.attribute
-                  (List.hd (Array.to_list (all "[role=grid]")))
-                  "aria-multiselectable" )
+                H.attribute (first "[role=grid]") "aria-multiselectable" )
             |> toEqual
                  ( Some
                      "Selected Range: Tuesday, November 3 to Friday, November \

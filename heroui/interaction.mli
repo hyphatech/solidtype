@@ -3,6 +3,9 @@
     HeroUI's styles read: [data-hovered], [data-pressed], [data-focused],
     [data-focus-visible] and [data-disabled], each ["true"] or absent.
 
+    Its documents, a page for each part:
+    [$(opam var solidtype-heroui:doc)/llms.txt].
+
     Kobalte gives its parts their behaviour and their ARIA state, but none of
     these. A port makes the state, has it listen to the element Kobalte renders,
     and declares each attribute, which Solid then writes, on the server as in

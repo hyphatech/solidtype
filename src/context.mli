@@ -1,5 +1,7 @@
 (** Solid's context: a value given to every component below its provider.
 
+    Its documents, a page for each part: [$(opam var solidtype:doc)/llms.txt].
+
     {[
       module Theme = Solidtype.Context.Make (struct
         type t = theme

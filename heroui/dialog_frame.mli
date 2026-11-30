@@ -2,6 +2,9 @@
     [Dialog]: each port's parts are its own components, with its own classes,
     names and defaults, and call these for what they do alike.
 
+    Its documents, a page for each part:
+    [$(opam var solidtype-heroui:doc)/llms.txt].
+
     A dialog's root is Kobalte's, modal, and gives any {!Button} below it
     Kobalte's trigger, shown pressed while the dialog is open. Its backdrop is
     drawn in a portal while the dialog is open and while HeroUI's exit animation

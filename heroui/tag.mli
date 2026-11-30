@@ -2,6 +2,9 @@
     {!Styles.Tag} in its group's size and variant, and the state its styles read
     -- selected, disabled, hovered, pressed, focused, focus-visible.
 
+    Its documents, a page for each part:
+    [$(opam var solidtype-heroui:doc)/llms.txt].
+
     {[
       <Tag id="news">"News"</Tag>
     ]}

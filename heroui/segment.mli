@@ -3,7 +3,7 @@
     segment.css's.
 
     Its page, with its examples:
-    [$(opam var solidtype:doc)/pages/heroui/segment.md].
+    [$(opam var solidtype-heroui:doc)/pages/heroui/segment.md].
 
     {[
       <Segment aria_label="Billing" default_selected_key="monthly">

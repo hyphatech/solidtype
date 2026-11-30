@@ -6,6 +6,9 @@
     does -- a class, a style, a [ref], a handler -- which it passes on, a [ref]
     and a handler called beside its own, as Kobalte's parts do.
 
+    Its documents, a page for each part:
+    [$(opam var solidtype-headless:doc)/llms.txt].
+
     {[
       <Table.Root aria_label="Team members">
         <Table.Header>

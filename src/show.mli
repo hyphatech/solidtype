@@ -1,5 +1,7 @@
 (** Solid's [Show]: its children while a condition holds, else its fallback.
 
+    Its documents, a page for each part: [$(opam var solidtype:doc)/llms.txt].
+
     [<Show when_=(ready ())>...</Show>] takes a [bool], never a value Solid
     reads for truth, since Melange writes [Some 0] and a first constant
     constructor as [0]. An [option] is shown by {!Some} or {!Keyed}. *)

@@ -7,6 +7,9 @@
     [aria-setsize], as Kobalte tells it. It is
     {!Solidtype_headless.Virtualizer}, which HeroUI's components read.
 
+    Its documents, a page for each part:
+    [$(opam var solidtype-heroui:doc)/llms.txt].
+
     {[
       <Virtualizer layout=(Virtualizer.list_layout ~row_size:50. ())>
         <List_box aria_label="Users" class_="h-[400px] overflow-y-auto">

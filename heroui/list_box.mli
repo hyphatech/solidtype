@@ -3,7 +3,7 @@
     {!Styles.ListboxItem} and {!Styles.ListboxSection}.
 
     Its page, with its examples:
-    [$(opam var solidtype:doc)/pages/heroui/list-box.md].
+    [$(opam var solidtype-heroui:doc)/pages/heroui/list-box.md].
 
     {[
       <List_box aria_label="Users" selection_mode=`single>

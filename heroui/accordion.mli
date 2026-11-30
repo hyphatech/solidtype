@@ -3,7 +3,7 @@
     classes from {!Styles.Accordion}.
 
     Its page, with its examples:
-    [$(opam var solidtype:doc)/pages/heroui/accordion.md].
+    [$(opam var solidtype-heroui:doc)/pages/heroui/accordion.md].
 
     {[
       <Accordion>

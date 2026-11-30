@@ -7,6 +7,9 @@
    external, since the compiler checks it and Melange writes none of it.
    What no rule maps is ported by hand, a module each, re-exported here. *)
 
+(** Its page, with its examples: [$(opam var solidtype-rhp:doc)/pages/rhp.md].
+*)
+
 module Types = Types
 module Animate = Animate
 module Color = Color
@@ -24,8 +27,8 @@ include module type of struct
   include Helpers
 end
 
-(** Its page, with its examples: [$(opam var solidtype:doc)/pages/rhp/area.md].
-*)
+(** Its page, with its examples:
+    [$(opam var solidtype-rhp:doc)/pages/rhp/area.md]. *)
 module Area : sig
   module Props : sig
     external check :
@@ -63,8 +66,8 @@ module Axis : sig
   [@@mel.module "@bezda/rhp"]
 end
 
-(** Its page, with its examples: [$(opam var solidtype:doc)/pages/rhp/bar.md].
-*)
+(** Its page, with its examples:
+    [$(opam var solidtype-rhp:doc)/pages/rhp/bar.md]. *)
 module Bar : sig
   module Props : sig
     external check :
@@ -84,8 +87,8 @@ module Bar : sig
   [@@mel.module "@bezda/rhp"]
 end
 
-(** Its page, with its examples: [$(opam var solidtype:doc)/pages/rhp/cell.md].
-*)
+(** Its page, with its examples:
+    [$(opam var solidtype-rhp:doc)/pages/rhp/cell.md]. *)
 module Cell : sig
   module Props : sig
     external check :
@@ -103,8 +106,8 @@ module Cell : sig
   [@@mel.module "@bezda/rhp"]
 end
 
-(** Its page, with its examples: [$(opam var solidtype:doc)/pages/rhp/chart.md].
-*)
+(** Its page, with its examples:
+    [$(opam var solidtype-rhp:doc)/pages/rhp/chart.md]. *)
 module Chart : sig
   module Props : sig
     external check :
@@ -140,8 +143,8 @@ module Chart : sig
   [@@mel.module "@bezda/rhp"]
 end
 
-(** Its page, with its examples: [$(opam var solidtype:doc)/pages/rhp/dot.md].
-*)
+(** Its page, with its examples:
+    [$(opam var solidtype-rhp:doc)/pages/rhp/dot.md]. *)
 module Dot : sig
   module Props : sig
     external check :
@@ -162,8 +165,8 @@ module Dot : sig
   [@@mel.module "@bezda/rhp"]
 end
 
-(** Its page, with its examples: [$(opam var solidtype:doc)/pages/rhp/label.md].
-*)
+(** Its page, with its examples:
+    [$(opam var solidtype-rhp:doc)/pages/rhp/label.md]. *)
 module Label : sig
   module Props : sig
     external check :
@@ -186,8 +189,8 @@ end
 (** A line through points: a sparkline in a slat, or on a Chart's cross scale a
     line chart.
 
-    Its page, with its examples: [$(opam var solidtype:doc)/pages/rhp/line.md].
-*)
+    Its page, with its examples:
+    [$(opam var solidtype-rhp:doc)/pages/rhp/line.md]. *)
 module Line : sig
   module Props : sig
     external check :
@@ -211,8 +214,8 @@ end
 (** A place on the chart and nothing else: no size and nothing drawn, so
     whatever you put inside it sits at its value.
 
-    Its page, with its examples: [$(opam var solidtype:doc)/pages/rhp/place.md].
-*)
+    Its page, with its examples:
+    [$(opam var solidtype-rhp:doc)/pages/rhp/place.md]. *)
 module Place : sig
   module Props : sig
     external check :
@@ -235,7 +238,7 @@ end
     has the gallery's looks to start from.
 
     Its page, with its examples:
-    [$(opam var solidtype:doc)/pages/rhp/poster.md]. *)
+    [$(opam var solidtype-rhp:doc)/pages/rhp/poster.md]. *)
 module Poster : sig
   module Props : sig
     external check :
@@ -257,8 +260,8 @@ end
 external theme : Types.RequiredThemeValues.t = "THEME"
 [@@mel.module "@bezda/rhp"]
 
-(** Its page, with its examples: [$(opam var solidtype:doc)/pages/rhp/theme.md].
-*)
+(** Its page, with its examples:
+    [$(opam var solidtype-rhp:doc)/pages/rhp/theme.md]. *)
 module Theme : sig
   module Props : sig
     external check :
@@ -274,8 +277,8 @@ module Theme : sig
   [@@mel.module "@bezda/rhp"]
 end
 
-(** Its page, with its examples: [$(opam var solidtype:doc)/pages/rhp/tick.md].
-*)
+(** Its page, with its examples:
+    [$(opam var solidtype-rhp:doc)/pages/rhp/tick.md]. *)
 module Tick : sig
   module Props : sig
     external check :

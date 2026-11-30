@@ -6,6 +6,9 @@
    attributes of the element it renders, which it passes on. Each check is
    external, since the compiler checks it and Melange writes none of it. *)
 
+(** Its page, with its examples:
+    [$(opam var solidtype-kobalte:doc)/pages/kobalte.md]. *)
+
 module Types = Types
 
 module Accordion : sig

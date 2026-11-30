@@ -4,7 +4,7 @@
     same on the server and in the browser.
 
     Its page, with its examples:
-    [$(opam var solidtype:doc)/pages/heroui/spinner.md].
+    [$(opam var solidtype-heroui:doc)/pages/heroui/spinner.md].
 
     {[
       <Spinner color=`current size=`sm />

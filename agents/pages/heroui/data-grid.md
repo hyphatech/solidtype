@@ -1988,12 +1988,12 @@ let make () =
       members
   in
   let pages () =
-    max 1 ((Array.length (matching ()) + per_page - 1) / per_page)
+    Int.max 1 ((Array.length (matching ()) + per_page - 1) / per_page)
   in
   let shown () =
     let all = matching () in
-    let start = (min (S.get page) (pages ()) - 1) * per_page in
-    Array.sub all start (min per_page (Array.length all - start))
+    let start = (Int.min (S.get page) (pages ()) - 1) * per_page in
+    Array.sub all start (Int.min per_page (Array.length all - start))
   in
   let columns () =
     Js.Array.filter
@@ -2094,7 +2094,8 @@ let make () =
                       <Pagination.Previous
                         is_disabled=(S.get page <= 1)
                         on_press=(fun () ->
-                                   S.update set_page (fun p -> max 1 (p - 1)))>
+                                   S.update set_page (fun p ->
+                                       Int.max 1 (p - 1)))>
                         <Pagination.Previous_icon /> "Previous"
                       </Pagination.Previous>
                     </Pagination.Item>
@@ -2113,7 +2114,7 @@ let make () =
                         is_disabled=(S.get page >= pages ())
                         on_press=(fun () ->
                                    S.update set_page (fun p ->
-                                       min (pages ()) (p + 1)))>
+                                       Int.min (pages ()) (p + 1)))>
                         "Next" <Pagination.Next_icon />
                       </Pagination.Next>
                     </Pagination.Item>
@@ -2380,7 +2381,7 @@ let make () =
                    (string_of_int (((S.get page - 1) * per_page) + 1)
                    ^ " to "
                    ^ string_of_int
-                       (min (S.get page * per_page) (Array.length invoices))
+                       (Int.min (S.get page * per_page) (Array.length invoices))
                    ^ " of "
                    ^ string_of_int (Array.length invoices)
                    ^ " invoices"))

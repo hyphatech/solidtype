@@ -42,6 +42,11 @@ let told_of = function
       Date.to_string start () ^ ".." ^ Date.to_string end_ ()
   | None -> "none"
 
+let latest told =
+  match !told with
+  | range :: _ -> range
+  | [] -> Js.Exn.raiseError "no range told"
+
 let range ?default_value ?(told = ref []) () =
   H.render (fun () ->
       <I18n.I18nProvider locale="en-US">
@@ -118,7 +123,7 @@ let () =
              tells them, so the range is told as each is. *)
           Js.Promise.resolve
             E.(
-              expect (after_start, List.hd !told, sent ())
+              expect (after_start, latest told, sent ())
               |> toEqual
                    ( [],
                      "2026-11-03..2026-11-06",
@@ -165,7 +170,7 @@ let () =
           in
           Js.Promise.resolve
             E.(
-              expect (List.hd !told, sent ())
+              expect (latest told, sent ())
               |> toEqual ("none", [ "from=2026-11-03"; "to=" ])));
       Jest.test "is invalid with its end before its start" (fun () ->
           range

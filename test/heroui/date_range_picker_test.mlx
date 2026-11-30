@@ -247,7 +247,9 @@ let same_but_invalid_at_once (solidtype, react) =
   in
   Js.Promise.resolve
     E.(
-      expect (valid solidtype, marked (List.hd solidtype))
+      expect
+        ( valid solidtype,
+          match solidtype with at_rest :: _ -> marked at_rest | [] -> false )
       |> toEqual (valid react, true))
 
 let same (solidtype, react) =

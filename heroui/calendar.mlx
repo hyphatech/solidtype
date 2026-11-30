@@ -1190,10 +1190,10 @@ module Year_picker_grid = struct
           | at -> (
               let next =
                 match key e with
-                | "ArrowRight" -> Some (min (at + 1) (n - 1))
-                | "ArrowLeft" -> Some (max (at - 1) 0)
-                | "ArrowDown" -> Some (min (at + 3) (n - 1))
-                | "ArrowUp" -> Some (max (at - 3) 0)
+                | "ArrowRight" -> Some (Int.min (at + 1) (n - 1))
+                | "ArrowLeft" -> Some (Int.max (at - 1) 0)
+                | "ArrowDown" -> Some (Int.min (at + 3) (n - 1))
+                | "ArrowUp" -> Some (Int.max (at - 3) 0)
                 | "Home" -> Some 0
                 | "End" -> Some (n - 1)
                 | _ -> None

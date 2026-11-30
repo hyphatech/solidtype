@@ -2,6 +2,9 @@
     {!Styles.SwitchGroup}, laid out vertically or horizontally. Each switch is
     its own; the group lays them out.
 
+    Its documents, a page for each part:
+    [$(opam var solidtype-heroui:doc)/llms.txt].
+
     {[
       <Switch_group>
         <Switch name="email">

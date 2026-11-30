@@ -33,3 +33,12 @@ export function writeOrCheck(files: [path: string, text: string][], from: string
     for (const [path, text] of files) writeFileSync(path, text);
   }
 }
+
+// The opening comment a generated interface sends an agent to the documents
+// by: its page where one is about it, the catalogue otherwise, each as its own
+// package installs them, so a package installed alone still has them.
+export function documents(pkg: string, page?: string): string {
+  return page === undefined
+    ? `(** Its documents, a page for each part:\n    [$(opam var ${pkg}:doc)/llms.txt]. *)`
+    : `(** Its page, with its examples:\n    [$(opam var ${pkg}:doc)/pages/${page}.md]. *)`;
+}

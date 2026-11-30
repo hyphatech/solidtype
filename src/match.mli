@@ -1,6 +1,9 @@
 (** Solid's [Match]: a case of a [Switch], shown while its condition holds and
     no case before it does. A [match] as a [Switch]'s child is lowered to these
-    by [ppx_solidtype]. *)
+    by [ppx_solidtype].
+
+    Its documents, a page for each part: [$(opam var solidtype:doc)/llms.txt].
+*)
 
 module Props : sig
   val check :

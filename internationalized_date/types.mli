@@ -4,6 +4,9 @@
    is. Generated from the declarations of @internationalized/date 3.12.4
    by generate/internationalized_date.ts; never edited by hand. *)
 
+(** Its documents, a page for each part:
+    [$(opam var solidtype-internationalized-date:doc)/llms.txt]. *)
+
 (* Members of different JavaScript kinds, each as it is. *)
 type ('a, 'b) either
 type 'k t_value

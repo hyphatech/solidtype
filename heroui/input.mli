@@ -8,7 +8,7 @@
     where it sets none.
 
     Its page, with its examples:
-    [$(opam var solidtype:doc)/pages/heroui/input.md].
+    [$(opam var solidtype-heroui:doc)/pages/heroui/input.md].
 
     {[
       <Input placeholder="Name" aria_label="Name" />
