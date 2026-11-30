@@ -5,6 +5,9 @@
     inside it, but outside its content, is the radio's, which its input is
     described by.
 
+    Its documents, a page for each part:
+    [$(opam var solidtype-heroui:doc)/llms.txt].
+
     {[
       <Radio value="pro">
         <Radio.Content>

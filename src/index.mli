@@ -1,5 +1,8 @@
 (** Solid's [Index]: a list, each index rendered once, the item at it tracked:
-    [<Index each=(items ())>(fun item i -> ...)</Index>]. *)
+    [<Index each=(items ())>(fun item i -> ...)</Index>].
+
+    Its documents, a page for each part: [$(opam var solidtype:doc)/llms.txt].
+*)
 
 module Props : sig
   type 'a t

@@ -9,7 +9,7 @@
     popover are {!Date_picker}'s, in the range's look.
 
     Its page, with its examples:
-    [$(opam var solidtype:doc)/pages/heroui/date-range-picker.md].
+    [$(opam var solidtype-heroui:doc)/pages/heroui/date-range-picker.md].
 
     {[
       <Date_range_picker start_name="startDate" end_name="endDate">

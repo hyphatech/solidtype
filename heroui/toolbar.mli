@@ -4,7 +4,7 @@
     it, where either gives no orientation of its own.
 
     Its page, with its examples:
-    [$(opam var solidtype:doc)/pages/heroui/toolbar.md].
+    [$(opam var solidtype-heroui:doc)/pages/heroui/toolbar.md].
 
     {[
       <Toolbar aria_label="Text formatting">

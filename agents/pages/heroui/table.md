@@ -319,7 +319,7 @@ let make () =
              ~f:(fun () ->
                S.batch (fun () ->
                    S.set set_count
-                     (min (Array.length all_users)
+                     (Int.min (Array.length all_users)
                         (S.get count + items_per_page));
                    S.set set_loading false))
              load_ms)

@@ -3,6 +3,9 @@
     start to its end, and its second across the band. rhp turns it for a
     vertical chart and for a bar that runs backward, so a shape is written once.
 
+    Its documents, a page for each part:
+    [$(opam var solidtype-rhp:doc)/llms.txt].
+
     {[
     let gable =
       Shape.(

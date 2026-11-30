@@ -9,7 +9,7 @@
     documentation names them.
 
     Its page, with its examples:
-    [$(opam var solidtype:doc)/pages/heroui/radio-group.md].
+    [$(opam var solidtype-heroui:doc)/pages/heroui/radio-group.md].
 
     {[
       <Radio_group default_value="pro">

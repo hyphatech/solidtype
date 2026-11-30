@@ -5,6 +5,9 @@
     which HeroUI's styles leave out of a popover's. The top layer leaves no
     number to agree on.
 
+    Its documents, a page for each part:
+    [$(opam var solidtype-headless:doc)/llms.txt].
+
     An overlay is placed by giving its portal's element to [place], as a [ref]:
     Solid gives a portal's [ref] its element once it is in the document, where
     alone a browser places one.

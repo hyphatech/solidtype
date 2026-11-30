@@ -1,6 +1,8 @@
 (** Solid's stores, [solid-js/store]: state whose every field is tracked on its
     own.
 
+    Its documents, a page for each part: [$(opam var solidtype:doc)/llms.txt].
+
     A store's state is an OCaml record, which Melange writes as an object with
     its field names: [store.count] is a read Solid tracks. A copy made by a
     functional update, [{ store with count = 1 }], is a plain object no longer

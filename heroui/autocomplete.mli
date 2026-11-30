@@ -3,7 +3,7 @@
     {!Styles.Autocomplete}.
 
     Its page, with its examples:
-    [$(opam var solidtype:doc)/pages/heroui/autocomplete.md].
+    [$(opam var solidtype-heroui:doc)/pages/heroui/autocomplete.md].
 
     {[
       <Autocomplete placeholder="Select one">

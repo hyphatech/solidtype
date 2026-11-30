@@ -11,6 +11,9 @@
     the element it names, its roles and state as attributes, and takes every
     attribute its element does, which it passes on.
 
+    Its documents, a page for each part:
+    [$(opam var solidtype-headless:doc)/llms.txt].
+
     {[
       <Date_field.Root name="start">
         <Date_field.Label>"Date"</Date_field.Label>

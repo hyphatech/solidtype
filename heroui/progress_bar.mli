@@ -6,7 +6,7 @@
     is far along the range.
 
     Its page, with its examples:
-    [$(opam var solidtype:doc)/pages/heroui/progress-bar.md].
+    [$(opam var solidtype-heroui:doc)/pages/heroui/progress-bar.md].
 
     {[
       <Progress_bar value=60.>

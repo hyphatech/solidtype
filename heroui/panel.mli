@@ -4,6 +4,9 @@
     [--disclosure-panel-width] and [--disclosure-panel-height], as React Aria
     sizes its disclosure's panel.
 
+    Its documents, a page for each part:
+    [$(opam var solidtype-heroui:doc)/llms.txt].
+
     It grows from no size to its own, measured once it is shown, and takes its
     own as it changes once its transition ends; it shrinks from its size to
     none, its size read first so the transition starts from it, and is hidden

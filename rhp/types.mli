@@ -2,6 +2,9 @@
    Generated from the declarations of @bezda/rhp 2.2.0 by generate/rhp.ts;
    never edited by hand. *)
 
+(** Its page, with its examples: [$(opam var solidtype-rhp:doc)/pages/rhp.md].
+*)
+
 (* Members of different JavaScript kinds, each as it is. *)
 type ('a, 'b) either
 type t_timing

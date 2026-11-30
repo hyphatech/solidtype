@@ -9,7 +9,7 @@ import ts from "typescript";
 import { isTag } from "./melange.ts";
 import { label } from "./names.ts";
 import { name as tname, print, printItems, type Item, type Type } from "./ocaml.ts";
-import { formatted, writeOrCheck } from "./output.ts";
+import { documents, formatted, writeOrCheck } from "./output.ts";
 import { declarations, installed, root } from "./package.ts";
 
 const { dir, version: heroui } = installed("@heroui/styles");
@@ -93,7 +93,7 @@ const file = (which: "ml" | "mli") => `(* Each of HeroUI's variant functions, by
    give a class by. Generated from the declarations of @heroui/styles
    ${heroui} by generate/heroui.ts; never edited by hand. *)
 
-${printItems(items, which)}
+${which === "mli" ? `${documents("solidtype-heroui")}\n\n` : ""}${printItems(items, which)}
 `;
 
 writeOrCheck(

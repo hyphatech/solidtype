@@ -4,7 +4,7 @@
     by [element_type], as React Aria's [Text] is.
 
     Its page, with its examples:
-    [$(opam var solidtype:doc)/pages/heroui/typography.md].
+    [$(opam var solidtype-heroui:doc)/pages/heroui/typography.md].
 
     {[
       <Typography type_=`h2>"Pricing on your terms"</Typography>

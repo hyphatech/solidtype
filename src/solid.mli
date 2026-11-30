@@ -1,5 +1,7 @@
 (** Solid's reactive core, [solid-js], at 1.9.
 
+    Its documents, a page for each part: [$(opam var solidtype:doc)/llms.txt].
+
     Names are Solid's, in snake case, so Solid's documentation reads across:
     [createSignal] is {!create_signal}. An options object is optional arguments.
     Where Solid passes a computation its previous value, the binding is two

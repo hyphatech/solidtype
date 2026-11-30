@@ -3,7 +3,7 @@
     [Dialog]; its look is [command.css]'s, in the components layer.
 
     Its page, with its examples:
-    [$(opam var solidtype:doc)/pages/heroui/command.md].
+    [$(opam var solidtype-heroui:doc)/pages/heroui/command.md].
 
     {[
       <Command>

@@ -104,7 +104,7 @@ let () =
       H.expect_equal ~what:"the active option, ArrowDown pressed twice"
         "Blueberry" (active input);
       let* () = H.keyboard user "{Enter}" in
-      ignore (H.by_text "Chosen: Blueberry");
+      ignore (H.by_text "Chosen: Blueberry" : Dom.element);
       H.expect_equal ~what:"the input, Enter pressed" "Blueberry" (value input);
       H.eventually (fun () ->
           H.expect_equal ~what:"the input, an option chosen" "false"

@@ -16,14 +16,14 @@ type state = {
   interaction : Interaction.t;
 }
 
-let controlled ~value ~default ~on_change =
+let controlled (type r) ~value ~default ~(on_change : _ -> r) =
   let own, set_own = S.create_signal default in
   let get =
     S.accessor (fun () -> match value () with Some v -> v | None -> S.get own)
   in
   let set v =
     S.set set_own v;
-    ignore (on_change v)
+    ignore (on_change v : r)
   in
   (get, set)
 
@@ -36,13 +36,13 @@ external current_target : Dom.focusEvent -> Dom.element = "currentTarget"
 
 external contains : Dom.element -> Dom.element -> bool = "contains" [@@mel.send]
 
-let on_leave on_blur e =
+let on_leave (type r) (on_blur : _ -> r) e =
   let left =
     match Js.Nullable.toOption (related_target e) with
     | Some next -> not (contains (current_target e) next)
     | None -> true
   in
-  if left then ignore (on_blur e)
+  if left then ignore (on_blur e : r)
 
 (* A label inside a control's own clickable label is a span: a label in a
    label is not HTML. *)

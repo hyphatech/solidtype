@@ -7,7 +7,7 @@
     form as \@internationalized/date writes it, [2026-11-21].
 
     Its page, with its examples:
-    [$(opam var solidtype:doc)/pages/heroui/date-field.md].
+    [$(opam var solidtype-heroui:doc)/pages/heroui/date-field.md].
 
     {[
       <Date_field name="date">

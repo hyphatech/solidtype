@@ -3,7 +3,7 @@
     own wraps a string or a number; with nothing, it is a dot.
 
     Its page, with its examples:
-    [$(opam var solidtype:doc)/pages/heroui/badge.md].
+    [$(opam var solidtype-heroui:doc)/pages/heroui/badge.md].
 
     {[
       <Badge.Anchor>

@@ -3,7 +3,7 @@
     classes from {!Styles.Select}.
 
     Its page, with its examples:
-    [$(opam var solidtype:doc)/pages/heroui/select.md].
+    [$(opam var solidtype-heroui:doc)/pages/heroui/select.md].
 
     {[
       <Select placeholder="Select one">

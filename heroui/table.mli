@@ -7,7 +7,7 @@
     cell above or below it.
 
     Its page, with its examples:
-    [$(opam var solidtype:doc)/pages/heroui/table.md].
+    [$(opam var solidtype-heroui:doc)/pages/heroui/table.md].
 
     {[
       <Table>

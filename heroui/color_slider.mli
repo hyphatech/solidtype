@@ -5,7 +5,7 @@
     and End to its ends.
 
     Its page, with its examples:
-    [$(opam var solidtype:doc)/pages/heroui/color-slider.md].
+    [$(opam var solidtype-heroui:doc)/pages/heroui/color-slider.md].
 
     {[
       <Color_slider

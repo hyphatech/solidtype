@@ -1,6 +1,9 @@
 (** A timing curve a value moves along: one of CSS's, a cubic Bézier, or a
     function of the time, from 0 to 1.
 
+    Its documents, a page for each part:
+    [$(opam var solidtype-rhp:doc)/llms.txt].
+
     Ported by hand: rhp declares it as five names, four numbers and a function,
     three JavaScript kinds, where the generator's rule binds two. *)
 

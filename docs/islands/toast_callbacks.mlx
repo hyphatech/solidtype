@@ -12,7 +12,7 @@ let make () =
   let remember message () =
     S.update set_history (fun was ->
         let all = Array.append [| (message, local_time (now ())) |] was in
-        Array.sub all 0 (min 5 (Array.length all)))
+        Array.sub all 0 (Int.min 5 (Array.length all)))
   in
   <div
     class_="flex h-full max-w-2xl flex-col items-center justify-center gap-6">

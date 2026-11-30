@@ -39,7 +39,10 @@ let text = `(** Each element's attributes, as their types: [Html.Div.class_] is
     An attribute is named as Solid's JSX names it, by one rule: a capital is
     an underscore and the lower case, [read_only], a hyphen an underscore,
     [aria_label], and an OCaml keyword takes a trailing underscore,
-    [class_]. *)
+    [class_].
+
+    Its documents, a page for each part:
+    [$(opam var solidtype:doc)/llms.txt]. *)
 
 module type Dom_attributes = sig
 ${signature(common, false, true)}

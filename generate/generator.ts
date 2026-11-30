@@ -17,6 +17,8 @@ export type Written = {
   module: string;
   header: string;
   typesHeader: string;
+  // The opening comment of both interfaces, from output.ts's documents().
+  documents: string;
   items: Item[];
   names?: string;
   by: string;
@@ -41,13 +43,14 @@ function bound(read: Declarations, library: Library) {
       });
     },
     write(w: Written): void {
-      const types = bound.typesFiles(w.typesHeader);
+      const types = bound.typesFiles(w.typesHeader, w.documents);
       refuse(
         bound.refusals(),
         `${w.whose} declarations above are not bound: map each by a rule${w.otherwise ? `, ${w.otherwise}` : ""}, or name it as left out, with why, in ${w.by}`,
       );
       const items: Item[] = [{ kind: "alias", name: "Types", of: "Types" }, ...w.items];
-      const file = (which: "ml" | "mli") => `${w.header}\n\n${printItems(items, which)}\n`;
+      const file = (which: "ml" | "mli") =>
+        `${w.header}\n\n${which === "mli" ? `${w.documents}\n\n` : ""}${printItems(items, which)}\n`;
       const typesOut = `${root}${w.module.replace(/[^/]+$/, "types")}`;
       const written = (path: string, text: string): [string, string] => [path, formatted(path, text)];
       writeOrCheck(

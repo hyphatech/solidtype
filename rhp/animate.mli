@@ -2,6 +2,9 @@
     move: every field of its rows that holds numbers, or only the fields named,
     and the timing.
 
+    Its documents, a page for each part:
+    [$(opam var solidtype-rhp:doc)/llms.txt].
+
     Name the fields that change, as rhp advises for data that changes all the
     time, a live feed or a race: [animate=(Animate.groups [| "points" |])].
 

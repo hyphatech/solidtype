@@ -1,7 +1,10 @@
 (** What HeroUI's fields share -- a switch, a checkbox, a radio: the state their
     content shows, a value controlled or kept, and the content, the clickable
     label that holds the control and its {!Label}, with Kobalte's input inside
-    it, as React Aria's is. *)
+    it, as React Aria's is.
+
+    Its documents, a page for each part:
+    [$(opam var solidtype-heroui:doc)/llms.txt]. *)
 
 module S := Solidtype.Solid
 module Jsx := Solidtype.Jsx

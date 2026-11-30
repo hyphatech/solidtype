@@ -6,7 +6,7 @@
     prerendered skeleton hydrates as it was rendered.
 
     Its page, with its examples:
-    [$(opam var solidtype:doc)/pages/heroui/skeleton.md].
+    [$(opam var solidtype-heroui:doc)/pages/heroui/skeleton.md].
 
     {[
       <Skeleton class_="h-3 w-3/5 rounded-lg" />

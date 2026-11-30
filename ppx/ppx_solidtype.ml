@@ -854,7 +854,12 @@ let switch_cases path args =
             let match_path = with_last path "Match" in
             let case (c : P.case) =
               let loc = c.pc_lhs.ppat_loc in
+              (* Every case is named once, in [exhaustive] below; the arm
+                 that answers for the others here is nothing the author
+                 wrote, so it is ghost, and a linter that asks an owned
+                 variant's match for every case reads past it. *)
               let test yes no =
+                let loc = ghost loc in
                 quiet ~loc "-11"
                   (B.pexp_match ~loc scrutinee
                      [

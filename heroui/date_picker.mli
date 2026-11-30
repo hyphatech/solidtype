@@ -6,7 +6,7 @@
     {!Date_field.Suffix}, and the calendar in the popover.
 
     Its page, with its examples:
-    [$(opam var solidtype:doc)/pages/heroui/date-picker.md].
+    [$(opam var solidtype-heroui:doc)/pages/heroui/date-picker.md].
 
     {[
       <Date_picker name="date">

@@ -6,7 +6,7 @@
     [components] layer, rules for its classes.
 
     Its page, with its examples:
-    [$(opam var solidtype:doc)/pages/heroui/rating.md].
+    [$(opam var solidtype-heroui:doc)/pages/heroui/rating.md].
 
     {[
       <Rating aria_label="Rating" default_value=3.>

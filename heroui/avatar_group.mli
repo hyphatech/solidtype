@@ -5,7 +5,7 @@
     {!Count} of its own.
 
     Its page, with its examples:
-    [$(opam var solidtype:doc)/pages/heroui/avatar-group.md].
+    [$(opam var solidtype-heroui:doc)/pages/heroui/avatar-group.md].
 
     {[
       <Avatar_group max=3>

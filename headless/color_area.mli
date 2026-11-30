@@ -3,6 +3,9 @@
     {!Solidtype_kobalte.ColorArea} is, its parts taking Kobalte's props and
     every attribute their element does. Two of Kobalte's bugs are fixed:
 
+    Its documents, a page for each part:
+    [$(opam var solidtype-headless:doc)/llms.txt].
+
     - a disabled area is disabled, where Kobalte's root takes [disabled] for
       itself and its state never learns it: its thumb is out of the page's
       order, its inputs are disabled, and its root, background and thumb are

@@ -3,7 +3,7 @@
     {!Fallback} until then, or where it cannot.
 
     Its page, with its examples:
-    [$(opam var solidtype:doc)/pages/heroui/avatar.md].
+    [$(opam var solidtype-heroui:doc)/pages/heroui/avatar.md].
 
     {[
       <Avatar>

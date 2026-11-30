@@ -7,7 +7,7 @@
     [onPress].
 
     Its page, with its examples:
-    [$(opam var solidtype:doc)/pages/heroui/close-button.md].
+    [$(opam var solidtype-heroui:doc)/pages/heroui/close-button.md].
 
     {[
       <Close_button on_click=(fun _ -> close ()) />

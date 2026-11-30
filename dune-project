@@ -124,10 +124,15 @@
    (and
     :with-dev-setup
     (= 0.29.0.1)))
+  ; Merlin's reader for .mlx, which the mlx dialect above names.
+  (ocamlmerlin-mlx
+   (and
+    :with-dev-setup
+    (>= 0.11)))
   (hypha-litany
    (and
     :with-dev-setup
-    (>= 1.2.2)
+    (>= 1.3.0)
     (< 2.0.0)))))
 
 (package

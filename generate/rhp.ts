@@ -16,7 +16,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { reading } from "./generator.ts";
 import { label } from "./names.ts";
 import { apply, name as tname, type Item, type Type } from "./ocaml.ts";
-import { refuse } from "./output.ts";
+import { documents, refuse } from "./output.ts";
 import { byName, root } from "./package.ts";
 
 const by = "generate/rhp.ts";
@@ -116,13 +116,13 @@ function elementOf(node: ts.Node): string | null {
 }
 
 // A component with a page of its own names it in its comment, the page's
-// path as the solidtype package installs it, so an agent reading the
+// path as the solidtype-rhp package installs it, so an agent reading the
 // signature is sent to how the component is used. Indented as a module's
 // comment is, which top() takes back to the file's margin.
 function pageDoc(comment: string | undefined, name: string): string | undefined {
   const page = `rhp/${name.replace(/([a-z])([A-Z])/g, "$1-$2").toLowerCase()}`;
   if (!existsSync(`${root}docs/src/content/docs/${page}.mdx`)) return comment;
-  const line = `Its page, with its examples: [$(opam var solidtype:doc)/pages/${page}.md].`;
+  const line = `Its page, with its examples: [$(opam var solidtype-rhp:doc)/pages/${page}.md].`;
   return comment === undefined ? line : `${comment}\n\n${line}`;
 }
 
@@ -223,6 +223,7 @@ write({
    the attributes of the element it passes them on to. Each check is
    external, since the compiler checks it and Melange writes none of it.
    What no rule maps is ported by hand, a module each, re-exported here. *)`,
+  documents: documents("solidtype-rhp", "rhp"),
   typesHeader: `(* The types rhp's components and functions name, each a module.
    Generated from the declarations of @bezda/rhp ${rhp} by ${by};
    never edited by hand. *)`,

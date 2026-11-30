@@ -8,7 +8,7 @@
     is disabled in a disabled {!Fieldset} where neither it nor its group says.
 
     Its page, with its examples:
-    [$(opam var solidtype:doc)/pages/heroui/button.md].
+    [$(opam var solidtype-heroui:doc)/pages/heroui/button.md].
 
     {[
       <Button variant=`ghost size=`sm on_click=(fun _ -> save ())>"Save"</Button>

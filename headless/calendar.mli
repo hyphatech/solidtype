@@ -7,6 +7,9 @@
     it names, its roles and state as attributes, and takes every attribute its
     element does, which it passes on.
 
+    Its documents, a page for each part:
+    [$(opam var solidtype-headless:doc)/llms.txt].
+
     {[
       <Calendar.Root aria_label="Event date">
         <Calendar.Heading />

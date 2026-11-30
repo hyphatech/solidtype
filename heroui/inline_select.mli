@@ -5,7 +5,7 @@
     layer, rules for its classes.
 
     Its page, with its examples:
-    [$(opam var solidtype:doc)/pages/heroui/inline-select.md].
+    [$(opam var solidtype-heroui:doc)/pages/heroui/inline-select.md].
 
     {[
       <Inline_select aria_label="Language" default_value=[| "en" |]>

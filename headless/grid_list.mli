@@ -6,6 +6,9 @@
     its roles and state as attributes, and takes every attribute its element
     does, which it passes on, a [ref] and a handler called beside its own.
 
+    Its documents, a page for each part:
+    [$(opam var solidtype-headless:doc)/llms.txt].
+
     {[
       <Grid_list aria_label="Files" selection_mode=`multiple>
         <Grid_list.Item id="readme">"README.md"</Grid_list.Item>

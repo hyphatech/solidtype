@@ -4,7 +4,10 @@
     its own place by the transition its style gives it -- its [translate] from
     the last one's place, and any other property it transitions from the last
     one's value. Where its style gives no transition, it is drawn in its place
-    at once. *)
+    at once.
+
+    Its documents, a page for each part:
+    [$(opam var solidtype-heroui:doc)/llms.txt]. *)
 
 module S := Solidtype.Solid
 

@@ -1,5 +1,8 @@
 (** Solid's [Portal]: its children mounted elsewhere, in [document.body] by
-    default, while they stay this component's in the reactive graph. *)
+    default, while they stay this component's in the reactive graph.
+
+    Its documents, a page for each part: [$(opam var solidtype:doc)/llms.txt].
+*)
 
 module Props : sig
   val check :

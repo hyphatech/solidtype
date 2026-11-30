@@ -9,6 +9,9 @@
     steps on each. A [raw_value] of [nan] empties it, as React Aria's, where
     Kobalte's keeps the last number shown.
 
+    Its documents, a page for each part:
+    [$(opam var solidtype-headless:doc)/llms.txt].
+
     {[
       <Number_field.Root default_value="4">
         <Number_field.Label>"Width"</Number_field.Label>

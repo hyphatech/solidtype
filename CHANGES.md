@@ -1,5 +1,20 @@
 # Changes
 
+## 0.15.2 (2026-11-30)
+
+- A virtualized `Table` or `Data_grid` holds its pinned columns in view as
+  the page does an unvirtualized one's, sticky at their inset, where script
+  moved them after each step of a scroll: in WebKit, which scrolls off the
+  main thread, they trailed the scroll by a frame and the table shook. Its
+  header and body clip what overflows them, rather than hide it, when a
+  column is pinned.
+- The arm `ppx_solidtype` writes for the other cases of a `<Switch>` over
+  a `match` is marked as its own, so a project that runs litany's
+  `wildcard-over-owned-variant` no longer has a finding at each case.
+- Every package installs the documentation for agents, `llms.txt` and every
+  page, in `$(opam var <package>:doc)`, and every interface it installs
+  names its page there, or `llms.txt`. The README's *With an agent* says so.
+
 ## 0.15.1 (2026-11-23)
 
 - `List_view`, a list of rows in HeroUI's look, on a headless

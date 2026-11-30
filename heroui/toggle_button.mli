@@ -13,7 +13,7 @@
     of it.
 
     Its page, with its examples:
-    [$(opam var solidtype:doc)/pages/heroui/toggle-button.md]. *)
+    [$(opam var solidtype-heroui:doc)/pages/heroui/toggle-button.md]. *)
 
 module S := Solidtype.Solid
 module Jsx := Solidtype.Jsx

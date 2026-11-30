@@ -2,7 +2,7 @@
     ["Thinking..."], its look text-shimmer.css's.
 
     Its page, with its examples:
-    [$(opam var solidtype:doc)/pages/heroui/text-shimmer.md].
+    [$(opam var solidtype-heroui:doc)/pages/heroui/text-shimmer.md].
 
     {[
       <Text_shimmer>"Thinking..."</Text_shimmer>

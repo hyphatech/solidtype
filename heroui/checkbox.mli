@@ -8,7 +8,7 @@
     group's, and takes the group's variant where it sets none, and its state.
 
     Its page, with its examples:
-    [$(opam var solidtype:doc)/pages/heroui/checkbox.md].
+    [$(opam var solidtype-heroui:doc)/pages/heroui/checkbox.md].
 
     {[
       <Checkbox default_selected=true>

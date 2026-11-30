@@ -1,6 +1,9 @@
 (** The ticks of an axis: these values, about that many round ones, ones a
     function of the scale works out, or none.
 
+    Its documents, a page for each part:
+    [$(opam var solidtype-rhp:doc)/llms.txt].
+
     Ported by hand: rhp declares them as a union of four JavaScript kinds, a
     list, a number, a function and [false], where the generator's rule binds
     two. *)

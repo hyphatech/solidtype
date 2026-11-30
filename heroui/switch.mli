@@ -5,7 +5,7 @@
     documentation names them.
 
     Its page, with its examples:
-    [$(opam var solidtype:doc)/pages/heroui/switch.md].
+    [$(opam var solidtype-heroui:doc)/pages/heroui/switch.md].
 
     {[
       <Switch default_selected=true>

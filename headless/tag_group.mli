@@ -7,6 +7,9 @@
     a style, a [ref], a handler -- which it passes on, a [ref] and a handler
     called beside its own.
 
+    Its documents, a page for each part:
+    [$(opam var solidtype-headless:doc)/llms.txt].
+
     {[
       <Tag_group.Root
         selection_mode=`multiple

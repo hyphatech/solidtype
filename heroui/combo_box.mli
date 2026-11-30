@@ -3,7 +3,7 @@
     HeroUI's classes from {!Styles.ComboBox}.
 
     Its page, with its examples:
-    [$(opam var solidtype:doc)/pages/heroui/combo-box.md].
+    [$(opam var solidtype-heroui:doc)/pages/heroui/combo-box.md].
 
     {[
       <Combo_box>

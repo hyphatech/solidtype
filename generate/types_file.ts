@@ -7,7 +7,7 @@ import { apply, isArrow, name as tname, printItems, vars as typeVarsOf, type Ite
 
 const optionOf = (t: Type): Type | null => (t.kind === "apply" && t.name === "option" ? (t.args[0] ?? null) : null);
 
-export function typesFiles(b: Binding, { map, mapFunction, declaredPorted, kindOf, argIn, givenIn, showIn }: Mapping, { doc, guarded, throws }: Emitters, header: string): { ml: string; mli: string } {
+export function typesFiles(b: Binding, { map, mapFunction, declaredPorted, kindOf, argIn, givenIn, showIn }: Mapping, { doc, guarded, throws }: Emitters, header: string, documents = ""): { ml: string; mli: string } {
 const { checker, queue, unmapped, moduleNames, opaques } = b;
 const both = (vars: Vars, where: string): At => ({ vars, where, polarity: "both" });
 const read = (vars: Vars, where: string): At => ({ vars, where, polarity: "read" });
@@ -273,6 +273,6 @@ const all: Item[] = [
 ];
 return {
   ml: `${header}\n\n${printItems(all, "ml")}\n`,
-  mli: `${header}\n\n${printItems(all, "mli")}\n`,
+  mli: `${header}\n\n${documents === "" ? "" : `${documents}\n\n`}${printItems(all, "mli")}\n`,
 };
 }

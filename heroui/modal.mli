@@ -2,7 +2,7 @@
     {!Styles.Modal}.
 
     Its page, with its examples:
-    [$(opam var solidtype:doc)/pages/heroui/modal.md].
+    [$(opam var solidtype-heroui:doc)/pages/heroui/modal.md].
 
     {[
       <Modal>

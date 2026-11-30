@@ -1,6 +1,8 @@
 (** Solid's [ErrorBoundary]: its children, or, once one of them raised, its
     fallback, given the exception -- an OCaml one as it was raised, a value
     JavaScript threw as [Js.Exn.Error] -- and what renders the children again.
+
+    Its documents, a page for each part: [$(opam var solidtype:doc)/llms.txt].
 *)
 
 module Props : sig

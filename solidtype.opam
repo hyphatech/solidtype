@@ -31,7 +31,8 @@ depends: [
   "ocaml-lsp-server" {with-dev-setup & >= "1.25.0"}
   "ocamlformat" {with-dev-setup & = "0.29.0"}
   "ocamlformat-mlx" {with-dev-setup & = "0.29.0.1"}
-  "hypha-litany" {with-dev-setup & >= "1.2.2" & < "2.0.0"}
+  "ocamlmerlin-mlx" {with-dev-setup & >= "0.11"}
+  "hypha-litany" {with-dev-setup & >= "1.3.0" & < "2.0.0"}
   "odoc" {with-doc}
 ]
 build: [

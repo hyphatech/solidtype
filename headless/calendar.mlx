@@ -2540,7 +2540,9 @@ end
 let dates_in_week (f : calendar) ~first ~week from =
   let date = C.add from (Dt.DateDuration.make ~weeks:week ()) in
   let count =
-    match S.get f.visible_duration with Days n when n < 7 -> n | _ -> 7
+    match S.get f.visible_duration with
+    | Days n when n < 7 -> n
+    | Days _ | Months _ | Weeks _ -> 7
   in
   let leading, date =
     if count = 7 then

@@ -90,7 +90,7 @@ let make () =
       <List_box render_empty_state=(fun _ -> <Empty_state />)>
         <Solidtype.For
           each=(let found = found () in
-                Array.sub found 0 (min (S.get loaded) (Array.length found)))>
+                Array.sub found 0 (Int.min (S.get loaded) (Array.length found)))>
           (fun name _ ->
             <List_box.Item id=name text_value=name>
               (Jsx.string name) <List_box.Item_indicator />

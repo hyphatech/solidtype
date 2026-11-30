@@ -2,7 +2,7 @@
     an arrow and its value in tabular figures, its look trend-chip.css's.
 
     Its page, with its examples:
-    [$(opam var solidtype:doc)/pages/heroui/trend-chip.md].
+    [$(opam var solidtype-heroui:doc)/pages/heroui/trend-chip.md].
 
     {[
       <Trend_chip trend=`down>

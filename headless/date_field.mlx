@@ -2894,7 +2894,7 @@ module Segment = struct
     | [||] -> 0
     | sorted ->
         let first = sorted.(0) and last = sorted.(Array.length sorted - 1) in
-        let n = min (String.length first) (String.length last) in
+        let n = Int.min (String.length first) (String.length last) in
         let rec go i =
           if i < n && first.[i] = last.[i] then go (i + 1) else i
         in

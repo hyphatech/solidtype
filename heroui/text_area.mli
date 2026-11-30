@@ -7,7 +7,7 @@
     variant where it sets none.
 
     Its page, with its examples:
-    [$(opam var solidtype:doc)/pages/heroui/text-area.md].
+    [$(opam var solidtype-heroui:doc)/pages/heroui/text-area.md].
 
     {[
       <Text_area placeholder="Your message" aria_label="Message" />

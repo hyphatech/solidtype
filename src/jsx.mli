@@ -1,6 +1,9 @@
 (** The markers [ppx_solidtype] writes and the Vite plugin rewrites into Solid's
     JSX. None runs: a build without the plugin fails on
-    ["vite-plugin-solidtype/markers"]. Write JSX, never these. *)
+    ["vite-plugin-solidtype/markers"]. Write JSX, never these.
+
+    Its documents, a page for each part: [$(opam var solidtype:doc)/llms.txt].
+*)
 
 type element
 (** What JSX holds, Solid's [JSX.Element]: a node Solid's compiler made, text, a

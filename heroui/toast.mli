@@ -4,7 +4,7 @@
     holds; {!show} and its kin add, change and close them, from anywhere.
 
     Its page, with its examples:
-    [$(opam var solidtype:doc)/pages/heroui/toast.md].
+    [$(opam var solidtype-heroui:doc)/pages/heroui/toast.md].
 
     {[
       <Toast.Provider />

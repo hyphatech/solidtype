@@ -6,6 +6,9 @@
     draws no style, and is no element: a collection reads it by {!Context.use}
     and places its entries by {!val-window}.
 
+    Its documents, a page for each part:
+    [$(opam var solidtype-headless:doc)/llms.txt].
+
     {[
       <Virtualizer layout=(Virtualizer.list_layout ~row_size:50. ())>
         <List_box aria_label="Users" class_="h-[400px] overflow-y-auto">

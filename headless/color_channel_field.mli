@@ -13,6 +13,9 @@
     turns as React Aria's does. Emptied in a {!Color_picker}, whose colour
     stays, it shows the colour again as it is committed.
 
+    Its documents, a page for each part:
+    [$(opam var solidtype-headless:doc)/llms.txt].
+
     {[
       <Color_channel_field.Root
         channel=`hue

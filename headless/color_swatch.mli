@@ -4,6 +4,9 @@
     CSS as [rgb(4, 133, 247 / 0.5)], which no browser reads. It takes Kobalte's
     props and every attribute its [<div>] does, a [style] after its own.
 
+    Its documents, a page for each part:
+    [$(opam var solidtype-headless:doc)/llms.txt].
+
     {[
       <Color_swatch value=(Colors.parse_color "#0485F7") />
     ]}

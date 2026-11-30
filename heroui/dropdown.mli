@@ -3,7 +3,7 @@
     {!Styles.MenuItem} and {!Styles.MenuSection}.
 
     Its page, with its examples:
-    [$(opam var solidtype:doc)/pages/heroui/dropdown.md].
+    [$(opam var solidtype-heroui:doc)/pages/heroui/dropdown.md].
 
     {[
       <Dropdown>

@@ -1,5 +1,8 @@
 (** The order a plot shows its rows in: a place for each, or a sort.
 
+    Its documents, a page for each part:
+    [$(opam var solidtype-rhp:doc)/llms.txt].
+
     Ported by hand: rhp's order is a list of places or a function of its rows,
     two JavaScript kinds, and [sortBy] takes a row's field by name, which a
     typed row reads by a function instead. *)

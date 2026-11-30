@@ -2,7 +2,7 @@
     {!Styles.Tooltip} and its arrow.
 
     Its page, with its examples:
-    [$(opam var solidtype:doc)/pages/heroui/tooltip.md].
+    [$(opam var solidtype-heroui:doc)/pages/heroui/tooltip.md].
 
     {[
       <Tooltip delay_ms=0.>

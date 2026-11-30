@@ -5,7 +5,7 @@
     a year picker over its grid chooses the year shown.
 
     Its page, with its examples:
-    [$(opam var solidtype:doc)/pages/heroui/calendar.md].
+    [$(opam var solidtype-heroui:doc)/pages/heroui/calendar.md].
 
     {[
       <Calendar aria_label="Event date">

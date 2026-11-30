@@ -21,7 +21,8 @@ let make () =
   let player, set_player = Store.create_store { volume = 5; muted = false } in
   let louder () =
     Store.modify set_player
-      (Store.produce (fun draft -> draft.volume <- min 10 (draft.volume + 1)))
+      (Store.produce (fun draft ->
+           draft.volume <- Int.min 10 (draft.volume + 1)))
   in
   <div class_="flex items-center gap-4">
     <button

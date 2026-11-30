@@ -3,6 +3,9 @@
     while it is open and while its exit animation plays after, and it is
     entering, then exiting, while HeroUI's keyframes for each run.
 
+    Its documents, a page for each part:
+    [$(opam var solidtype-heroui:doc)/llms.txt].
+
     {[
       let o = Overlay.create ~is_open () in
       <Show when_=(Overlay.present o)>

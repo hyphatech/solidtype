@@ -20,7 +20,7 @@
     as in React.
 
     Its page, with its examples:
-    [$(opam var solidtype:doc)/pages/heroui/toggle-button-group.md]. *)
+    [$(opam var solidtype-heroui:doc)/pages/heroui/toggle-button-group.md]. *)
 
 module S := Solidtype.Solid
 module Jsx := Solidtype.Jsx
