@@ -5,17 +5,17 @@
 type project_id = private int
 (** A project's, never given again once the project is removed. *)
 
-val project_id_json : project_id Wiretype.t
+val project_id_shape : project_id Wiretype.t
 
 type task_id = private int
 (** A task's, never given again once the task is off the board. *)
 
-val task_id_json : task_id Wiretype.t
+val task_id_shape : task_id Wiretype.t
 
 (** The colour a project is told apart by. *)
 type colour = Blue | Green | Orange | Purple | Pink
 
-val colour_json : colour Wiretype.t
+val colour_shape : colour Wiretype.t
 (** Each colour as its word, [blue] to [pink]: the API's, and the column's. *)
 
 type project = {
@@ -26,12 +26,12 @@ type project = {
   open_tasks : int;  (** Its tasks not yet done. *)
 }
 
-val project_json : project Wiretype.t
+val project_shape : project Wiretype.t
 
 (** Where a task is on the board, a column each, in the order work goes. *)
 type status = Backlog | To_do | Doing | Review | Done
 
-val status_json : status Wiretype.t
+val status_shape : status Wiretype.t
 (** Each status as its word, [backlog] to [done]: the API's, and the column's.
 *)
 
@@ -45,7 +45,7 @@ type task = {
   status : status;
 }
 
-val task_json : task Wiretype.t
+val task_shape : task Wiretype.t
 
 type error = Spindle_sqlite.error
 (** A statement's failure, or the pool's, which {!Spindle_sqlite.refusal}

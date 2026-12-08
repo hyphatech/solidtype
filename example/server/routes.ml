@@ -50,13 +50,13 @@ let labels =
 
 type project_draft = {
   name : string; [@with name]
-  colour : Store.colour; [@with Store.colour_json]
+  colour : Store.colour; [@with Store.colour_shape]
   repo : (string[@with repo]) option;
 }
 [@@deriving wiretype]
 
 type draft = {
-  project : Store.project_id; [@with Store.project_id_json]
+  project : Store.project_id; [@with Store.project_id_shape]
   title : string; [@with title]
   note : string option; [@max_length 200]
   link : (string[@with link]) option;
@@ -64,13 +64,13 @@ type draft = {
 }
 [@@deriving wiretype]
 
-type move = { status : Store.status [@with Store.status_json] }
+type move = { status : Store.status [@with Store.status_shape] }
 [@@deriving wiretype]
 
-let project_id = Spindle.Path.param "id" Store.project_id_json
-let task_id = Spindle.Path.param "id" Store.task_id_json
-let by_status = Spindle.Query.optional "status" Store.status_json
-let by_project = Spindle.Query.optional "project" Store.project_id_json
+let project_id = Spindle.Path.param "id" Store.project_id_shape
+let task_id = Spindle.Path.param "id" Store.task_id_shape
+let by_status = Spindle.Query.optional "status" Store.status_shape
+let by_project = Spindle.Query.optional "project" Store.project_id_shape
 let not_found = Spindle.Refusal.Code.not_found
 
 (* A refusal of one field of the body, shown on that field. *)
@@ -81,14 +81,14 @@ let routes =
   [
     Spindle.get ~summary:"The projects, oldest first"
       Spindle.Path.(s "api" / s "projects")
-      (Spindle.Returns.json (Wiretype.list Store.project_json))
+      (Spindle.Returns.json (Wiretype.list Store.project_shape))
       (let+ board = Store.dep in
        Store.projects board |> Result.map_error Spindle_sqlite.refusal);
     Spindle.post ~summary:"Start a project"
       Spindle.Path.(s "api" / s "projects")
-      (Spindle.Returns.json ~status:`Created Store.project_json)
+      (Spindle.Returns.json ~status:`Created Store.project_shape)
       (let+ board = Store.dep
-       and+ (d : project_draft) = Spindle.json project_draft_json in
+       and+ (d : project_draft) = Spindle.json project_draft_shape in
        match
          Store.add_project board ~name:d.name ~colour:d.colour ?repo:d.repo ()
        with
@@ -109,7 +109,7 @@ let routes =
        | Error e -> Error (Spindle_sqlite.refusal e));
     Spindle.get ~summary:"The tasks, newest first"
       Spindle.Path.(s "api" / s "tasks")
-      (Spindle.Returns.json (Wiretype.list Store.task_json))
+      (Spindle.Returns.json (Wiretype.list Store.task_shape))
       (let+ board = Store.dep
        and+ project = by_project
        and+ status = by_status in
@@ -117,8 +117,8 @@ let routes =
        |> Result.map_error Spindle_sqlite.refusal);
     Spindle.post ~summary:"Put a task on a project's board"
       Spindle.Path.(s "api" / s "tasks")
-      (Spindle.Returns.json ~status:`Created Store.task_json)
-      (let+ board = Store.dep and+ (d : draft) = Spindle.json draft_json in
+      (Spindle.Returns.json ~status:`Created Store.task_shape)
+      (let+ board = Store.dep and+ (d : draft) = Spindle.json draft_shape in
        match
          Store.add board ~project:d.project ~title:d.title ?note:d.note
            ?link:d.link ~labels:d.labels ()
@@ -129,10 +129,10 @@ let routes =
        | Error e -> Error (Spindle_sqlite.refusal e));
     Spindle.put ~summary:"Move a task to another column" ~refuses:[ not_found ]
       Spindle.Path.(s "api" / s "tasks" / task_id / s "status")
-      (Spindle.Returns.json Store.task_json)
+      (Spindle.Returns.json Store.task_shape)
       (let+ board = Store.dep
        and+ id = Spindle.param task_id
-       and+ (m : move) = Spindle.json move_json in
+       and+ (m : move) = Spindle.json move_shape in
        match Store.move board id m.status with
        | Ok (Some t) -> Ok t
        | Ok None -> Error Spindle.Refusal.not_found
