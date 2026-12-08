@@ -23,10 +23,10 @@ let status_word = function
   | Done -> "done"
 
 let statuses = [ Backlog; To_do; Doing; Review; Done ]
-let project_id_json = Wiretype.int
-let task_id_json = Wiretype.int
-let colour_json = Wiretype.enum ~kind:"colour" colour_word colours
-let status_json = Wiretype.enum ~kind:"status" status_word statuses
+let project_id_shape = Wiretype.int
+let task_id_shape = Wiretype.int
+let colour_shape = Wiretype.enum ~kind:"colour" colour_word colours
+let status_shape = Wiretype.enum ~kind:"status" status_word statuses
 
 type project = {
   id : project_id;

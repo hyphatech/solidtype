@@ -53,18 +53,18 @@
   (spindle
    (and
     :with-test
-    (>= 0.15.0)
-    (< 0.16.0)))
+    (>= 0.16.0)
+    (< 0.17.0)))
   (spindle-http
    (and
     :with-test
-    (>= 0.15.0)
-    (< 0.16.0)))
+    (>= 0.16.0)
+    (< 0.17.0)))
   (spindle-sqlite
    (and
     :with-test
-    (>= 0.15.0)
-    (< 0.16.0)))
+    (>= 0.16.0)
+    (< 0.17.0)))
   (rowtype
    (and
     :with-test
@@ -83,18 +83,18 @@
   (wiretype
    (and
     :with-test
-    (>= 0.7.0)
-    (< 0.8.0)))
+    (>= 0.8.0)
+    (< 0.9.0)))
   (ppx_wiretype
    (and
     :with-test
-    (>= 0.7.0)
-    (< 0.8.0)))
+    (>= 0.8.0)
+    (< 0.9.0)))
   (spindle-cli
    (and
     :with-test
-    (>= 0.15.0)
-    (< 0.16.0)))
+    (>= 0.16.0)
+    (< 0.17.0)))
   (alcotest
    (and
     :with-test
@@ -132,7 +132,7 @@
   (hypha-litany
    (and
     :with-dev-setup
-    (>= 1.3.0)
+    (>= 1.6.0)
     (< 2.0.0)))))
 
 (package
